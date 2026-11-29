@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 1599 927" width="1599" height="927">
+<defs>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfb"/><stop offset="1" stop-color="#f1f2f3"/></linearGradient>
+<linearGradient id="blueBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf4ff"/><stop offset="1" stop-color="#d9eafb"/></linearGradient>
+<linearGradient id="greenBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef9e9"/><stop offset="1" stop-color="#dff0d9"/></linearGradient>
+<linearGradient id="yellowBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7dc"/><stop offset="1" stop-color="#ffefbd"/></linearGradient>
+<linearGradient id="orangeBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1e6"/><stop offset="1" stop-color="#ffe4d0"/></linearGradient>
+<marker id="arrowEnd" markerWidth="11" markerHeight="11" refX="8" refY="5.5" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M1 1L8.5 5.5L1 10" fill="none" stroke="#15529a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arrowStart" markerWidth="11" markerHeight="11" refX="3" refY="5.5" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M10 1L2.5 5.5L10 10" fill="none" stroke="#15529a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<style>
+.sans{font-family:Arial,Helvetica,sans-serif;fill:#08142f}.math{font-family:Georgia,"Times New Roman",serif;fill:#08142f}
+.title{font-size:36px;font-weight:700}.section{font-size:25px;font-weight:700}.head{font-size:25px;font-weight:700}.subhead{font-size:20px;font-weight:700}.body{font-size:19.5px}.small{font-size:17px}.tiny{font-size:15px}.bold{font-weight:700}.italic{font-style:italic}
+.panel{fill:url(#panel);stroke:#102957;stroke-width:2}.blue{fill:url(#blueBox);stroke:#102957;stroke-width:1.5}.green{fill:url(#greenBox);stroke:#244f24;stroke-width:1.5}.yellow{fill:url(#yellowBox);stroke:#746023;stroke-width:1.5}.orange{fill:url(#orangeBox);stroke:#9d3811;stroke-width:1.5}
+.biArrow{stroke:#15529a;stroke-width:2.4;fill:none;marker-start:url(#arrowStart);marker-end:url(#arrowEnd);stroke-linecap:round;stroke-linejoin:round}
+.oneArrow{stroke:#15529a;stroke-width:2.4;fill:none;marker-end:url(#arrowEnd);stroke-linecap:round;stroke-linejoin:round}
+</style>
+</defs>
+<rect x="0" y="46" width="1599" height="927" fill="#fff"/>
+
+<!-- Band 1: Coordinated Control Plane -->
+<rect x="20" y="81" width="1559" height="250" rx="22" fill="none" stroke="#1971c5" stroke-width="3" stroke-dasharray="11 9"/>
+<rect x="574" y="60" width="451" height="42" rx="12" class="blue" stroke="#1971c5" stroke-width="2"/>
+<text x="799.5" y="89" text-anchor="middle" class="sans section" fill="#185ea3">Coordinated Control Plane</text>
+
+<rect x="58" y="117" width="388" height="86" rx="19" class="panel"/>
+<text x="90" y="147" class="sans head">OptiRoute</text>
+<text x="90" y="180" class="sans body">arrival-time co-routing &amp; abort</text>
+<rect x="344" y="128" width="84" height="32" rx="8" class="blue"/>
+<text x="386" y="150" text-anchor="middle" class="sans subhead">§III-B</text>
+
+<rect x="58" y="226" width="388" height="86" rx="19" class="panel"/>
+<text x="90" y="256" class="sans head">PrefixKeep</text>
+<text x="90" y="289" class="sans body">lossless post-turn retention</text>
+<rect x="344" y="237" width="84" height="32" rx="8" class="blue"/>
+<text x="386" y="259" text-anchor="middle" class="sans subhead">§III-D</text>
+
+<line x1="452" y1="160" x2="528" y2="160" class="biArrow"/>
+<line x1="452" y1="269" x2="528" y2="269" class="biArrow"/>
+
+<rect x="536" y="116" width="576" height="201" rx="23" class="panel"/>
+<text x="824" y="144" text-anchor="middle" class="sans head">OCS Port Calendar <tspan class="math italic">K</tspan></text>
+<text x="641" y="170" text-anchor="middle" class="math italic" font-size="24">A(t)</text>
+<g stroke="#182c4d" stroke-width="1.2">
+<rect x="568" y="180" width="145" height="96" fill="#fff"/>
+<path d="M597 180v96M626 180v96M655 180v96M684 180v96M568 204h145M568 228h145M568 252h145"/>
+<rect x="568" y="180" width="29" height="24" fill="#8db9eb"/>
+<rect x="597" y="204" width="29" height="24" fill="#8db9eb"/>
+<rect x="626" y="228" width="29" height="24" fill="#8db9eb"/>
+<rect x="655" y="252" width="29" height="24" fill="#8db9eb"/>
+</g>
+<text x="641" y="300" text-anchor="middle" class="sans small">(bipartite matching)</text>
+
+<rect x="748" y="160" width="185" height="63" rx="12" class="green"/>
+<text x="840.5" y="187" text-anchor="middle" class="math italic" font-size="23">t<tspan baseline-shift="sub" font-size="14" font-style="normal">free</tspan></text>
+<text x="840.5" y="211" text-anchor="middle" class="sans small">(pool-port release)</text>
+
+<rect x="748" y="234" width="185" height="63" rx="12" class="green"/>
+<text x="840.5" y="261" text-anchor="middle" class="math italic" font-size="23">t<tspan baseline-shift="sub" font-size="14" font-style="normal">wfree</tspan></text>
+<text x="840.5" y="285" text-anchor="middle" class="sans small">(worker Tx release)</text>
+
+<line x1="946" y1="160" x2="946" y2="301" stroke="#17345b" stroke-width="1.5"/>
+
+<rect x="959" y="166" width="140" height="122" rx="12" class="yellow"/>
+<text x="1029" y="198" text-anchor="middle" class="sans small">standing-circuit</text>
+<text x="1029" y="221" text-anchor="middle" class="sans small">latch</text>
+<rect x="974" y="236" width="111" height="39" rx="9" fill="#fff" stroke="#75652b"/>
+<text x="1029" y="262" text-anchor="middle" class="sans bold" font-size="20">τ<tspan baseline-shift="sub" font-size="13" font-weight="400">eff</tspan> = 0</text>
+
+<rect x="1210" y="92" width="342" height="66" rx="16" class="blue"/>
+<text x="1381" y="118" text-anchor="middle" class="sans body">Agent pause <tspan class="math italic">Δt</tspan><tspan baseline-shift="sub" font-size="13">gap</tspan> 0.71–2.22 s</text>
+<text x="1381" y="146" text-anchor="middle" class="sans body"><tspan class="math italic">T</tspan><tspan baseline-shift="sub" font-size="13">crit</tspan> → 0</text>
+<line x1="1381" y1="160" x2="1381" y2="188" class="oneArrow"/>
+<line x1="1120" y1="242" x2="1186" y2="242" class="biArrow"/>
+
+<rect x="1194" y="192" width="363" height="104" rx="20" class="panel"/>
+<text x="1226" y="224" class="sans head">GapFetch</text>
+<text x="1226" y="254" class="sans body">causal EWMA JIT</text>
+<text x="1226" y="280" class="sans body">inter-turn prefetch</text>
+<rect x="1455" y="206" width="84" height="32" rx="8" class="blue"/>
+<text x="1497" y="228" text-anchor="middle" class="sans subhead">§III-C</text>
+
+<!-- Band 2: Five-Tier Lossless Storage & Optical Hierarchy -->
+<rect x="16" y="367" width="1568" height="330" rx="22" fill="none" stroke="#438b32" stroke-width="3" stroke-dasharray="11 9"/>
+<rect x="466" y="347" width="668" height="39" rx="11" class="green" stroke="#438b32" stroke-width="2"/>
+<text x="800" y="375" text-anchor="middle" class="sans section" fill="#2c6322">Five-Tier Lossless Storage &amp; Optical Hierarchy</text>
+
+<rect x="34" y="410" width="108" height="96" rx="16" class="panel"/>
+<text x="88" y="444" text-anchor="middle" class="sans subhead">GPU</text>
+<text x="88" y="470" text-anchor="middle" class="sans subhead">Worker 1</text>
+<rect x="148" y="399" width="408" height="121" rx="19" class="panel"/>
+<rect x="160" y="408" width="384" height="31" rx="8" class="blue"/>
+<text x="172" y="430" class="sans body"><tspan class="bold">T1 Local HBM</tspan> (Pinned Hot)</text>
+<rect x="433" y="410" width="22" height="27" fill="#a9c9ec" stroke="#17335b"/><rect x="456" y="410" width="22" height="27" fill="#a9c9ec" stroke="#17335b"/><rect x="479" y="410" width="22" height="27" fill="#a9c9ec" stroke="#17335b"/>
+<text x="510" y="430" class="sans body">•••</text>
+<rect x="160" y="444" width="384" height="31" rx="8" class="green"/>
+<text x="172" y="466" class="sans body"><tspan class="bold">T2 Local DRAM</tspan> (PCIe Spill)</text>
+<rect x="433" y="446" width="22" height="27" fill="#ffe8a3" stroke="#766326"/><rect x="456" y="446" width="22" height="27" fill="#ffe8a3" stroke="#766326"/><rect x="479" y="446" width="22" height="27" fill="#ffe8a3" stroke="#766326"/>
+<text x="510" y="466" class="sans body">•••</text>
+<rect x="160" y="481" width="384" height="31" rx="8" class="yellow"/>
+<text x="172" y="503" class="sans body"><tspan class="bold">T3 Local NVMe SSD</tspan> (Cold Local)</text>
+
+<rect x="34" y="571" width="108" height="96" rx="16" class="panel"/>
+<text x="88" y="605" text-anchor="middle" class="sans subhead">GPU</text>
+<text x="88" y="631" text-anchor="middle" class="sans subhead">Worker <tspan class="math italic">W</tspan></text>
+<rect x="148" y="560" width="408" height="121" rx="19" class="panel"/>
+<rect x="160" y="569" width="384" height="31" rx="8" class="blue"/>
+<text x="172" y="591" class="sans body"><tspan class="bold">T1 Local HBM</tspan> (Pinned Hot)</text>
+<rect x="433" y="571" width="22" height="27" fill="#a9c9ec" stroke="#17335b"/><rect x="456" y="571" width="22" height="27" fill="#a9c9ec" stroke="#17335b"/><rect x="479" y="571" width="22" height="27" fill="#a9c9ec" stroke="#17335b"/>
+<text x="510" y="591" class="sans body">•••</text>
+<rect x="160" y="605" width="384" height="31" rx="8" class="green"/>
+<text x="172" y="627" class="sans body"><tspan class="bold">T2 Local DRAM</tspan> (PCIe Spill)</text>
+<rect x="433" y="607" width="22" height="27" fill="#ffe8a3" stroke="#766326"/><rect x="456" y="607" width="22" height="27" fill="#ffe8a3" stroke="#766326"/><rect x="479" y="607" width="22" height="27" fill="#ffe8a3" stroke="#766326"/>
+<text x="510" y="627" class="sans body">•••</text>
+<rect x="160" y="642" width="384" height="31" rx="8" class="yellow"/>
+<text x="172" y="664" class="sans body"><tspan class="bold">T3 Local NVMe SSD</tspan> (Cold Local)</text>
+<text x="339" y="549" text-anchor="middle" class="sans head">⋮</text>
+
+<line x1="564" y1="459" x2="616" y2="459" class="biArrow"/>
+<line x1="564" y1="601" x2="616" y2="601" class="biArrow"/>
+
+<rect x="624" y="400" width="463" height="206" rx="22" class="panel"/>
+<text x="855.5" y="427" text-anchor="middle" class="sans head">Reconfigurable WDM OCS Fabric</text>
+<rect x="651" y="449" width="108" height="57" rx="12" class="blue"/>
+<text x="705" y="473" text-anchor="middle" class="sans subhead">MEMS</text>
+<text x="705" y="496" text-anchor="middle" class="sans body">25–50 ms</text>
+<rect x="651" y="523" width="108" height="57" rx="12" class="blue"/>
+<text x="705" y="547" text-anchor="middle" class="sans subhead">SiPh</text>
+<text x="705" y="570" text-anchor="middle" class="sans body">10 μs</text>
+<g stroke="#1971c5" stroke-width="3" fill="none">
+<path d="M768 461H1057M768 508H1057M768 556H1057"/>
+<path d="M840 461V556M913 461V556M986 461V556"/>
+</g>
+<g fill="#dcecff" stroke="#123b6b" stroke-width="1.5">
+<rect x="828" y="448" width="25" height="26" rx="4"/><rect x="901" y="448" width="25" height="26" rx="4"/><rect x="974" y="448" width="25" height="26" rx="4"/>
+<rect x="828" y="495" width="25" height="26" rx="4"/><rect x="901" y="495" width="25" height="26" rx="4"/><rect x="974" y="495" width="25" height="26" rx="4"/>
+<rect x="828" y="543" width="25" height="26" rx="4"/><rect x="901" y="543" width="25" height="26" rx="4"/><rect x="974" y="543" width="25" height="26" rx="4"/>
+</g>
+
+<line x1="1095" y1="503" x2="1147" y2="503" class="biArrow"/>
+
+<rect x="1155" y="400" width="414" height="247" rx="21" class="panel"/>
+<text x="1362" y="427" text-anchor="middle" class="sans head">T5 Shared Optical KV Pool</text>
+<rect x="1174" y="439" width="49" height="31" rx="7" class="blue"/><text x="1198.5" y="461" text-anchor="middle" class="math italic" font-size="21">p<tspan baseline-shift="sub" font-size="14" font-style="normal">1</tspan></text>
+<rect x="1233" y="439" width="149" height="31" rx="7" class="blue"/><text x="1307.5" y="461" text-anchor="middle" class="sans body">WDM lane</text>
+<rect x="1392" y="439" width="159" height="31" rx="7" class="yellow"/><text x="1471.5" y="461" text-anchor="middle" class="sans body">latched circuit</text>
+
+<rect x="1174" y="480" width="49" height="31" rx="7" class="blue"/><text x="1198.5" y="502" text-anchor="middle" class="math italic" font-size="21">p<tspan baseline-shift="sub" font-size="14" font-style="normal">2</tspan></text>
+<rect x="1233" y="480" width="149" height="31" rx="7" class="blue"/><text x="1307.5" y="502" text-anchor="middle" class="sans body">WDM lane</text>
+<rect x="1392" y="480" width="159" height="31" rx="7" class="yellow"/><text x="1471.5" y="502" text-anchor="middle" class="sans body">latched circuit</text>
+
+<text x="1198.5" y="540" text-anchor="middle" class="sans head">⋮</text><text x="1307.5" y="540" text-anchor="middle" class="sans head">•••</text><text x="1471.5" y="540" text-anchor="middle" class="sans head">•••</text>
+
+<rect x="1174" y="553" width="49" height="31" rx="7" class="blue"/><text x="1198.5" y="575" text-anchor="middle" class="math italic" font-size="21">p<tspan baseline-shift="sub" font-size="14" font-style="italic">P</tspan></text>
+<rect x="1233" y="553" width="149" height="31" rx="7" class="blue"/><text x="1307.5" y="575" text-anchor="middle" class="sans body">WDM lane</text>
+<rect x="1392" y="553" width="159" height="31" rx="7" class="yellow"/><text x="1471.5" y="575" text-anchor="middle" class="sans body">latched circuit</text>
+
+<rect x="1174" y="600" width="377" height="34" rx="8" class="panel"/><text x="1362.5" y="624" text-anchor="middle" class="sans body">45–800 GB/s (WDM OCS)</text>
+
+<rect x="734" y="634" width="272" height="39" rx="12" class="green"/>
+<text x="870" y="660" text-anchor="middle" class="sans subhead">T4 Peer GPU HBM</text>
+<path d="M674 612V653H727" class="biArrow"/>
+<path d="M1064 612V653H1013" class="biArrow"/>
+
+<!-- Band 3: Operating Regime Crossover Laws -->
+<rect x="15" y="734" width="1569" height="226" rx="21" fill="none" stroke="#d45116" stroke-width="3" stroke-dasharray="11 9"/>
+<rect x="550" y="713" width="500" height="39" rx="11" class="orange" stroke="#d45116" stroke-width="2"/>
+<text x="800" y="741" text-anchor="middle" class="sans section" fill="#a53a12">Operating Regime Crossover Laws</text>
+
+<rect x="28" y="763" width="373" height="177" rx="17" class="panel"/>
+<rect x="41" y="775" width="347" height="38" rx="11" class="yellow"/>
+<text x="214.5" y="801" text-anchor="middle" class="math" font-size="21">min ∑ TTFT(<tspan class="italic">q</tspan>; <tspan class="italic">w</tspan><tspan baseline-shift="sub" font-size="13">q</tspan>, Π<tspan baseline-shift="sub" font-size="13">q</tspan>, <tspan class="italic">K</tspan>)</text>
+<text x="48" y="875" class="sans subhead" fill="#145191">s.t.</text>
+<path d="M92 823v102" stroke="#15529a" stroke-width="3"/>
+<text x="111" y="841" class="math" font-size="19.5"><tspan class="italic">H</tspan>(<tspan class="italic">w</tspan>) ≤ <tspan class="italic">C</tspan><tspan baseline-shift="sub" font-size="13">HBM</tspan></text>
+<text x="111" y="868" class="sans body">Pin(<tspan class="math italic">q</tspan>) active prefix blocks</text>
+<text x="111" y="896" class="math" font-size="19.5">|<tspan class="italic">L</tspan><tspan baseline-shift="sub" font-size="13">pool</tspan>(<tspan class="italic">t</tspan>)| ≤ min(<tspan class="italic">W</tspan>, <tspan class="italic">P</tspan>)</text>
+<text x="111" y="923" class="sans body">100% lossless KV fidelity</text>
+
+<rect x="416" y="763" width="403" height="177" rx="17" class="panel"/>
+<rect x="433" y="773" width="84" height="32" rx="8" class="orange"/>
+<text x="475" y="796" text-anchor="middle" class="sans subhead">Law 1</text>
+<text x="536" y="795" class="sans body">Remote fetch wins iff</text>
+<text x="617.5" y="829" text-anchor="middle" class="math" font-size="19.5"><tspan class="italic">T</tspan><tspan baseline-shift="sub" font-size="13">xfer</tspan> &lt; <tspan class="italic">T</tspan><tspan baseline-shift="sub" font-size="13">prefill</tspan>(<tspan class="italic">S</tspan><tspan baseline-shift="sub" font-size="13">hit</tspan>) + α<tspan baseline-shift="sub" font-size="13">ovl</tspan> <tspan class="italic">T</tspan><tspan baseline-shift="sub" font-size="13">prefill,Δ</tspan></text>
+<rect x="435" y="858" width="154" height="60" rx="12" class="blue"/>
+<text x="512" y="883" text-anchor="middle" class="sans body">Law 1</text>
+<text x="512" y="907" text-anchor="middle" class="sans body">satisfied?</text>
+<rect x="635" y="846" width="166" height="32" rx="10" class="green"/>
+<text x="718" y="868" text-anchor="middle" class="sans small">Yes: OCS fetch</text>
+<rect x="635" y="892" width="166" height="32" rx="10" class="yellow"/>
+<text x="718" y="914" text-anchor="middle" class="sans small">No: exact abort</text>
+<path d="M591 885Q610 860 630 862" class="oneArrow"/>
+<path d="M591 891Q610 908 630 908" class="oneArrow"/>
+
+<rect x="834" y="763" width="383" height="177" rx="17" class="panel"/>
+<rect x="850" y="773" width="84" height="32" rx="8" class="orange"/>
+<text x="892" y="796" text-anchor="middle" class="sans subhead">Law 2</text>
+<text x="858" y="836" class="math" font-size="21"><tspan class="italic">B</tspan><tspan baseline-shift="super" font-size="15">*</tspan><tspan baseline-shift="sub" font-size="14">fabric</tspan> =</text>
+<text x="1074" y="817" text-anchor="middle" class="math" font-size="21">τ<tspan baseline-shift="sub" font-size="13">eff</tspan></text>
+<line x1="976" y1="827" x2="1174" y2="827" stroke="#172a48" stroke-width="1.5"/>
+<text x="1074" y="851" text-anchor="middle" class="math" font-size="19.5">1/BW<tspan baseline-shift="sub" font-size="13">elec</tspan> − 1/BW<tspan baseline-shift="sub" font-size="13">OCS</tspan></text>
+<rect x="850" y="878" width="351" height="39" rx="10" class="green"/>
+<text x="1025.5" y="903" text-anchor="middle" class="sans small">latched: τ<tspan baseline-shift="sub" font-size="12">eff</tspan> = 0 ⇒ crossover collapses</text>
+
+<rect x="1232" y="763" width="336" height="177" rx="17" class="panel"/>
+<rect x="1248" y="773" width="84" height="32" rx="8" class="orange"/>
+<text x="1290" y="796" text-anchor="middle" class="sans subhead">Law 3</text>
+<text x="1264" y="834" class="sans body">OCS accelerates TTFT</text>
+<text x="1264" y="863" class="sans body">when DRAM/RDMA escapes</text>
+<text x="1264" y="893" class="sans body">overlap shadow α<tspan baseline-shift="sub" font-size="13">ovl</tspan> <tspan class="math italic">T</tspan><tspan baseline-shift="sub" font-size="13">prefill,Δ</tspan></text>
+</svg>

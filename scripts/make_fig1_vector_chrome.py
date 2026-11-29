@@ -133,9 +133,21 @@ def build_fig1_teaser_html() -> str:
     gpw_41 = (gp_opt41 / PWR_OCS_200G_41_E2E) / (gp_rrt / PWR_ELEC_400G_E2E)
     gpw_41_r50 = (gp_opt41 / PWR_OCS_200G_41_E2E) / (gp_r50 / PWR_ELEC_400G_E2E)
 
-    # Panel (b) Pareto plot frame: x=[640..1102], y=[44..340]
-    px0, px1 = 640.0, 1102.0
-    py0, py1 = 44.0, 336.0
+    # Load pure-vector Step-2 SVG for Panel (a) (strip outer <svg> tag so we nest cleanly)
+    fig1a_svg_path = FIG_PAPER / "fig1a_timeline.svg"
+    if not fig1a_svg_path.is_file():
+        fig1a_svg_path = FIG_EXP / "fig1a_timeline.svg"
+    fig1a_raw = fig1a_svg_path.read_text(encoding="utf-8")
+    # Replace root <svg ...> with nested positioned <svg x="10" y="38" width="600" height="291" ...>
+    fig1a_nested = fig1a_raw.replace(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1624 786" width="1624" height="786">',
+        '<svg x="10" y="42" width="604" height="293" viewBox="0 0 1624 786">',
+        1,
+    )
+
+    # Panel (b) Pareto plot frame: x=[676..1142], y=[44..304]
+    px0, px1 = 676.0, 1142.0
+    py0, py1 = 44.0, 304.0
     xmin, xmax = 145.0, 5400.0
     ymin, ymax = -0.34, 4.92
 
@@ -187,178 +199,37 @@ def build_fig1_teaser_html() -> str:
 <head>
 <meta charset="utf-8"/>
 <style>
-  @page {{ size: 1120px 390px; margin: 0; }}
+  @page {{ size: 1160px 350px; margin: 0; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
-    width: 1120px; height: 390px; background: #FFFFFF; overflow: hidden;
-    font-family: "Segoe UI", "Arial", "Helvetica Neue", sans-serif;
+    width: 1160px; height: 350px; background: #FFFFFF; overflow: hidden;
+    font-family: "Arial", "Helvetica Neue", "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
   }}
-  svg {{ display: block; width: 1120px; height: 390px; }}
+  svg.root {{ display: block; width: 1160px; height: 350px; }}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 390" width="1120" height="390">
+<svg class="root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 350" width="1160" height="350">
   <defs>
-    <filter id="cardShadow" x="-5%" y="-6%" width="112%" height="118%">
-      <feDropShadow dx="0" dy="1.8" stdDeviation="2.4" flood-color="#0F2942" flood-opacity="0.08"/>
-    </filter>
-    <filter id="heroShadow" x="-5%" y="-6%" width="112%" height="118%">
-      <feDropShadow dx="0" dy="2.2" stdDeviation="3.0" flood-color="#005282" flood-opacity="0.12"/>
-    </filter>
-    <pattern id="hatchVerm" width="7" height="7" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-      <rect width="7" height="7" fill="#FBE5D8"/>
-      <line x1="0" y1="0" x2="0" y2="7" stroke="#D55E00" stroke-width="2.0" stroke-opacity="0.28"/>
-    </pattern>
-    <pattern id="hatchSky" width="7" height="7" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-      <rect width="7" height="7" fill="#E4F3FC"/>
-      <line x1="0" y1="0" x2="0" y2="7" stroke="#0072B2" stroke-width="1.6" stroke-opacity="0.22"/>
-    </pattern>
-    <linearGradient id="gradOpti" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0072B2"/><stop offset="100%" stop-color="#005587"/>
-    </linearGradient>
-    <linearGradient id="gradBurst" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#CCE5F6"/><stop offset="100%" stop-color="#B0D6F0"/>
-    </linearGradient>
     <linearGradient id="gradPareto" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#D7EBF8" stop-opacity="0.72"/>
       <stop offset="100%" stop-color="#EDF6FC" stop-opacity="0.30"/>
     </linearGradient>
-    <linearGradient id="gradSaved" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#D8F2E9" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#EAF8F3" stop-opacity="0.85"/>
-    </linearGradient>
-    <marker id="arrDark" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 7 4 L 0 7 z" fill="#1F2937"/>
-    </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 7 4 L 0 7 z" fill="#0072B2"/>
-    </marker>
-    <marker id="arrBlueL" viewBox="0 0 8 8" refX="1.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 8 1 L 1 4 L 8 7 z" fill="#0072B2"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 7 4 L 0 7 z" fill="#009E73"/>
-    </marker>
-    <marker id="arrGreenL" viewBox="0 0 8 8" refX="1.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 8 1 L 1 4 L 8 7 z" fill="#009E73"/>
-    </marker>
-    <marker id="arrVerm" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 7 4 L 0 7 z" fill="#D55E00"/>
-    </marker>
-    <marker id="arrVermL" viewBox="0 0 8 8" refX="1.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 8 1 L 1 4 L 8 7 z" fill="#D55E00"/>
-    </marker>
   </defs>
 
-  <rect x="0" y="0" width="1120" height="390" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1160" height="350" fill="#FFFFFF"/>
 
   <!-- =================================================================== -->
-  <!-- PANEL (a): SPACIOUS TIME-ALIGNED GANTT CONTRAST (x: 14..566)        -->
+  <!-- PANEL (a): PURE-VECTOR STEP-2 TIMELINE CONTRAST (x: 10..614)        -->
   <!-- =================================================================== -->
-  <text x="290" y="24" text-anchor="middle" font-size="14.2" font-weight="700" fill="#000000">(a) Optical Thrashing vs. Pause Hiding</text>
-
-  <!-- LANE 1 CARD: Optical-Naive (y: 40..176, h=136) -->
-  <g filter="url(#cardShadow)">
-    <rect x="14" y="40" width="552" height="136" rx="8" fill="#FFFFFF" stroke="#E5CFC2" stroke-width="1.1"/>
-    <rect x="14" y="40" width="6" height="136" rx="2.5" fill="#D55E00"/>
-  </g>
-  <text x="32" y="63" font-size="11.6" font-weight="700" fill="#000000">Conventional: Optical-Naive</text>
-  <text x="196" y="63" font-size="10.2" font-weight="400" fill="#000000">(Packet-Switched &#x03C4; &#x2248; 0)</text>
-  <rect x="394" y="48" width="158" height="22" rx="11" fill="#FBE5D8" stroke="#D55E00" stroke-width="0.9"/>
-  <text x="473" y="62.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#000000">Duty 3.8&#x2013;13.1% &#x00B7; 13.9 s</text>
-
-  <!-- Lane 1 Gantt Track (y: 84..128, h=44) -->
-  <rect x="32" y="84" width="54" height="44" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0"/>
-  <text x="59" y="103" text-anchor="middle" font-size="10.0" font-weight="600" fill="#000000">Turn</text>
-  <text x="59" y="117" text-anchor="middle" font-size="10.0" font-style="italic" fill="#000000">k&#x2212;1</text>
-
-  <rect x="92" y="84" width="234" height="44" rx="5" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="4,3"/>
-  <rect x="114" y="99" width="3.5" height="12" rx="1" fill="#475569"/>
-  <rect x="120.5" y="99" width="3.5" height="12" rx="1" fill="#475569"/>
-  <text x="214" y="103" text-anchor="middle" font-size="10.4" font-weight="600" fill="#000000">Agent Pause (0.71&#x2013;2.22 s)</text>
-  <text x="214" y="118" text-anchor="middle" font-size="9.4" font-weight="400" fill="#000000">OCS Mirror Idle &amp; Unused</text>
-
-  <rect x="338" y="84" width="96" height="44" rx="5" fill="url(#hatchVerm)" stroke="#D55E00" stroke-width="1.25"/>
-  <text x="386" y="103" text-anchor="middle" font-size="10.2" font-weight="700" fill="#000000">MEMS Stall</text>
-  <text x="386" y="118" text-anchor="middle" font-size="9.6" font-weight="600" fill="#000000">25&#x2013;50 ms</text>
-
-  <rect x="440" y="84" width="50" height="44" rx="5" fill="#FEF3D6" stroke="#E69F00" stroke-width="1.1"/>
-  <text x="465" y="103" text-anchor="middle" font-size="9.8" font-weight="600" fill="#000000">KV</text>
-  <text x="465" y="117" text-anchor="middle" font-size="9.4" fill="#000000">Xfer</text>
-
-  <rect x="496" y="84" width="56" height="44" rx="5" fill="#F1F5F9" stroke="#64748B" stroke-width="1.0"/>
-  <text x="524" y="103" text-anchor="middle" font-size="9.8" font-weight="600" fill="#000000">Turn <tspan font-style="italic">k</tspan></text>
-  <text x="524" y="117" text-anchor="middle" font-size="9.4" fill="#000000">Prefill</text>
-
-  <line x1="338" y1="135" x2="338" y2="147" stroke="#D55E00" stroke-width="1.0"/>
-  <line x1="552" y1="135" x2="552" y2="147" stroke="#D55E00" stroke-width="1.0"/>
-  <line x1="341" y1="142" x2="549" y2="142" stroke="#D55E00" stroke-width="1.35" marker-start="url(#arrVermL)" marker-end="url(#arrVerm)"/>
-  <text x="445" y="162" text-anchor="middle" font-size="10.2" font-weight="700" fill="#000000">Exposed Critical-Path Thrashing</text>
-  <text x="209" y="162" text-anchor="middle" font-size="9.4" font-weight="400" fill="#000000">No prefetch during pause</text>
-
-  <!-- LANE 2 CARD: OptiKV-Fabric (Ours) (y: 208..348, h=140) -->
-  <g filter="url(#heroShadow)">
-    <rect x="14" y="208" width="552" height="140" rx="8" fill="#FFFFFF" stroke="#B6D6EC" stroke-width="1.25"/>
-    <rect x="14" y="208" width="6" height="140" rx="2.5" fill="#0072B2"/>
-  </g>
-  <text x="32" y="232" font-size="11.6" font-weight="700" fill="#000000">OptiKV-Fabric (Ours)</text>
-  <text x="158" y="232" font-size="10.0" font-weight="400" fill="#000000">OCS Port Calendar + GapFetch</text>
-  <rect x="394" y="217" width="158" height="22" rx="11" fill="#DCEEFB" stroke="#0072B2" stroke-width="0.95"/>
-  <text x="473" y="231.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#000000">Duty 76&#x2013;96% &#x00B7; 36 ms</text>
-
-  <!-- Lane 2 Gantt Track (y: 253..297, h=44) -->
-  <rect x="32" y="253" width="54" height="44" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0"/>
-  <text x="59" y="272" text-anchor="middle" font-size="10.0" font-weight="600" fill="#000000">Turn</text>
-  <text x="59" y="286" text-anchor="middle" font-size="10.0" font-style="italic" fill="#000000">k&#x2212;1</text>
-
-  <rect x="92" y="253" width="80" height="44" rx="5" fill="url(#hatchSky)" stroke="#56B4E9" stroke-width="1.1"/>
-  <text x="132" y="272" text-anchor="middle" font-size="9.8" font-weight="700" fill="#000000">Pre-Switch</text>
-  <text x="132" y="286" text-anchor="middle" font-size="9.2" fill="#000000">(Hidden)</text>
-
-  <rect x="178" y="253" width="88" height="44" rx="5" fill="url(#gradBurst)" stroke="#0072B2" stroke-width="1.1"/>
-  <text x="222" y="272" text-anchor="middle" font-size="9.8" font-weight="700" fill="#000000">OCS Burst</text>
-  <text x="222" y="286" text-anchor="middle" font-size="9.2" fill="#000000">Prefetch</text>
-
-  <rect x="272" y="253" width="54" height="44" rx="5" fill="#D9F2E9" stroke="#009E73" stroke-width="1.15"/>
-  <text x="299" y="272" text-anchor="middle" font-size="9.6" font-weight="700" fill="#000000">Warm</text>
-  <text x="299" y="286" text-anchor="middle" font-size="9.4" font-weight="600" fill="#000000">HBM</text>
-
-  <rect x="338" y="253" width="82" height="44" rx="5" fill="url(#gradOpti)" stroke="#004C78" stroke-width="1.2"/>
-  <text x="379" y="272" text-anchor="middle" font-size="10.0" font-weight="700" fill="#FFFFFF">Turn <tspan font-style="italic">k</tspan></text>
-  <text x="379" y="287" text-anchor="middle" font-size="9.6" font-weight="600" fill="#FFFFFF">&#x0394;-Prefill</text>
-
-  <rect x="426" y="253" width="126" height="44" rx="5" fill="url(#gradSaved)" stroke="#009E73" stroke-width="1.0" stroke-dasharray="4,2.5"/>
-  <line x1="436" y1="275" x2="542" y2="275" stroke="#009E73" stroke-width="1.35" marker-start="url(#arrGreenL)" marker-end="url(#arrGreen)"/>
-  <text x="489" y="267" text-anchor="middle" font-size="10.0" font-weight="700" fill="#000000">Latency Saved</text>
-  <text x="489" y="290" text-anchor="middle" font-size="9.4" font-weight="600" fill="#000000">Matches Oracle (36 ms)</text>
-
-  <!-- Bottom brackets -->
-  <line x1="92" y1="304" x2="92" y2="316" stroke="#0072B2" stroke-width="1.0"/>
-  <line x1="326" y1="304" x2="326" y2="316" stroke="#0072B2" stroke-width="1.0"/>
-  <line x1="95" y1="311" x2="323" y2="311" stroke="#0072B2" stroke-width="1.25" marker-start="url(#arrBlueL)" marker-end="url(#arrBlue)"/>
-  <text x="209" y="331" text-anchor="middle" font-size="10.2" font-weight="700" fill="#000000">Switch &amp; Prefetch Hidden in Pause</text>
-
-  <line x1="338" y1="304" x2="338" y2="316" stroke="#0072B2" stroke-width="1.0"/>
-  <line x1="420" y1="304" x2="420" y2="316" stroke="#0072B2" stroke-width="1.0"/>
-  <line x1="341" y1="311" x2="417" y2="311" stroke="#0072B2" stroke-width="1.25" marker-start="url(#arrBlueL)" marker-end="url(#arrBlue)"/>
-  <text x="379" y="331" text-anchor="middle" font-size="10.2" font-weight="700" fill="#000000">0 ms Switch</text>
-
-  <!-- Shared Vertical Arrival Alignment Guide at x = 332 -->
-  <line x1="332" y1="74" x2="332" y2="180" stroke="#000000" stroke-width="1.2" stroke-dasharray="3,2.5"/>
-  <line x1="332" y1="204" x2="332" y2="306" stroke="#000000" stroke-width="1.2" stroke-dasharray="3,2.5"/>
-  <rect x="282" y="181" width="100" height="22" rx="11" fill="#1E293B"/>
-  <text x="332" y="195.5" text-anchor="middle" font-size="10.0" font-weight="700" fill="#FFFFFF">Turn <tspan font-style="italic">k</tspan> arrives</text>
-
-  <!-- Time Axis Footer -->
-  <line x1="26" y1="368" x2="554" y2="368" stroke="#475569" stroke-width="1.2" marker-end="url(#arrDark)"/>
-  <text x="290" y="383" text-anchor="middle" font-size="10.6" font-weight="600" fill="#000000">Wall-clock timeline across multi-turn agent pause (<tspan font-style="italic">t</tspan>)</text>
-
+  <text x="312" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#000000">(a) Optical Thrashing vs. Pause Hiding</text>
+  {fig1a_nested}
 
   <!-- =================================================================== -->
-  <!-- PANEL (b): SPACIOUS MINIMALIST PARETO FRONTIER (x: 590..1110)       -->
+  <!-- PANEL (b): SPACIOUS MINIMALIST PARETO FRONTIER (x: 636..1150)       -->
   <!-- =================================================================== -->
-  <text x="871" y="24" text-anchor="middle" font-size="14.2" font-weight="700" fill="#000000">(b) 128K Goodput vs. E2E Fabric Power</text>
+  <text x="909" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#000000">(b) 128K Goodput vs. E2E Fabric Power</text>
 
   <rect x="{px0:.2f}" y="{py0:.2f}" width="{pareto_x1 - px0:.2f}" height="{pareto_y1 - py0:.2f}" fill="url(#gradPareto)"/>
   <text x="{px0 + 9:.2f}" y="{py0 + 18:.2f}" font-size="10.8" font-weight="700" fill="#000000">Pareto-Optimal</text>
@@ -368,20 +239,19 @@ def build_fig1_teaser_html() -> str:
 
   <line x1="{sx(PWR_ELEC_1600G_E2E):.2f}" y1="{py0:.2f}" x2="{sx(PWR_ELEC_1600G_E2E):.2f}" y2="{py1:.2f}" stroke="#888888" stroke-width="1.2" stroke-dasharray="2.5,3.5"/>
   <text x="{sx(PWR_ELEC_1600G_E2E) - 8:.2f}" y="{sy(2.16):.2f}" text-anchor="end" font-size="10.0" font-weight="400" fill="#000000">Matched 200 GB/s</text>
-  <text x="{sx(PWR_ELEC_1600G_E2E) - 8:.2f}" y="{sy(1.93):.2f}" text-anchor="end" font-size="10.0" font-weight="400" fill="#000000">Electrical (3.16 kW)</text>
-  <text x="{sx(PWR_ELEC_1600G_E2E) - 8:.2f}" y="{sy(1.70):.2f}" text-anchor="end" font-size="9.8" font-weight="700" fill="#000000">4.9&#x00D7;&#x2013;7.8&#x00D7; power</text>
+  <text x="{sx(PWR_ELEC_1600G_E2E) - 8:.2f}" y="{sy(1.90):.2f}" text-anchor="end" font-size="10.0" font-weight="400" fill="#000000">Electrical (3.16 kW)</text>
+  <text x="{sx(PWR_ELEC_1600G_E2E) - 8:.2f}" y="{sy(1.64):.2f}" text-anchor="end" font-size="9.8" font-weight="700" fill="#000000">4.9&#x00D7;&#x2013;7.8&#x00D7; power</text>
 
   <line x1="{px0:.2f}" y1="{sy(gp_orc):.2f}" x2="{px1:.2f}" y2="{sy(gp_orc):.2f}" stroke="#000000" stroke-width="1.35" stroke-dasharray="6,4"/>
-  <text x="{px1 - 4:.2f}" y="{sy(gp_orc) - 10:.2f}" text-anchor="end" font-size="10.6" font-weight="700" fill="#000000">Oracle ({gp_orc:.2f} req/s)</text>
+  <text x="{px1 - 4:.2f}" y="{sy(gp_orc) - 9:.2f}" text-anchor="end" font-size="10.6" font-weight="700" fill="#000000">Oracle ({gp_orc:.2f} req/s)</text>
 
   <line x1="{px0:.2f}" y1="{py0:.2f}" x2="{px0:.2f}" y2="{py1:.2f}" stroke="#000000" stroke-width="1.2"/>
   <line x1="{px0:.2f}" y1="{py1:.2f}" x2="{px1:.2f}" y2="{py1:.2f}" stroke="#000000" stroke-width="1.2"/>
 
-  <text x="{(px0 + px1)/2:.2f}" y="382" text-anchor="middle" font-size="11.2" font-weight="600" fill="#000000">End-to-end fabric power: switch + NIC optics (W)</text>
-  <text x="603" y="{(py0 + py1)/2:.2f}" text-anchor="middle" font-size="11.2" font-weight="600" fill="#000000" transform="rotate(-90 603 {(py0 + py1)/2:.2f})">Peak 128K SLO goodput (req/s)</text>
+  <text x="{(px0 + px1)/2:.2f}" y="342" text-anchor="middle" font-size="11.2" font-weight="600" fill="#000000">End-to-end fabric power: switch + NIC optics (W)</text>
+  <text x="640" y="{(py0 + py1)/2:.2f}" text-anchor="middle" font-size="11.2" font-weight="600" fill="#000000" transform="rotate(-90 640 {(py0 + py1)/2:.2f})">Peak 128K SLO goodput (req/s)</text>
 
-  <!-- Single thin straight vertical leader ONLY for sandwiched OptiKV 1:1 (646 W) -->
-  <line x1="{c_opt11[0]:.2f}" y1="{c_opt11[1] + 9:.2f}" x2="{c_opt11[0]:.2f}" y2="{sy(2.90):.2f}" stroke="#0072B2" stroke-width="1.15"/>
+  <line x1="{c_opt11[0]:.2f}" y1="{c_opt11[1] + 9:.2f}" x2="{c_opt11[0]:.2f}" y2="{sy(2.88):.2f}" stroke="#0072B2" stroke-width="1.15"/>
 
   <rect x="{c_elec200[0]-5:.2f}" y="{c_elec200[1]-5:.2f}" width="10" height="10" fill="#A69060" stroke="#000000" stroke-width="1.0"/>
   <polygon points="{_polygon_points(c_concur[0], c_concur[1], 5.6, 6, 0)}" fill="#CC79A7" stroke="#000000" stroke-width="0.9"/>
@@ -393,21 +263,20 @@ def build_fig1_teaser_html() -> str:
   <circle cx="{c_opt11[0]:.2f}" cy="{c_opt11[1]:.2f}" r="7.0" fill="#0072B2" stroke="#000000" stroke-width="1.1"/>
   <polygon points="{_star_points(c_opt41[0], c_opt41[1], 11.0, 4.8, 5)}" fill="#004C78" stroke="#000000" stroke-width="1.05"/>
 
-  <!-- Direct Minimalist Labels (ZERO redundant arrows, pure black ink!) -->
-  <text x="{sx(340):.2f}" y="{sy(3.60):.2f}" text-anchor="middle" font-size="10.0" font-weight="700" fill="#000000">OptiKV 4:1 (404 W)</text>
-  <text x="{sx(340):.2f}" y="{sy(3.34):.2f}" text-anchor="middle" font-size="9.5" font-weight="500" fill="#000000">{gp_opt41:.2f} ({gpw_41_r50:.2f}&#x00D7; 50G / {gpw_41:.1f}&#x00D7; 25G)</text>
+  <text x="{sx(340):.2f}" y="{sy(3.56):.2f}" text-anchor="middle" font-size="10.0" font-weight="700" fill="#000000">OptiKV 4:1 (404 W)</text>
+  <text x="{sx(340):.2f}" y="{sy(3.26):.2f}" text-anchor="middle" font-size="9.4" font-weight="500" fill="#000000">{gp_opt41:.2f} ({gpw_41_r50:.2f}&#x00D7; 50G / {gpw_41:.1f}&#x00D7; 25G)</text>
 
-  <text x="{c_opt11[0]:.2f}" y="{sy(2.68):.2f}" text-anchor="middle" font-size="10.0" font-weight="700" fill="#000000">OptiKV 1:1 (646 W)</text>
-  <text x="{c_opt11[0]:.2f}" y="{sy(2.42):.2f}" text-anchor="middle" font-size="9.5" font-weight="400" fill="#000000">50 ms P50</text>
+  <text x="{c_opt11[0]:.2f}" y="{sy(2.60):.2f}" text-anchor="middle" font-size="10.0" font-weight="700" fill="#000000">OptiKV 1:1 (646 W)</text>
+  <text x="{c_opt11[0]:.2f}" y="{sy(2.30):.2f}" text-anchor="middle" font-size="9.4" font-weight="400" fill="#000000">50 ms P50</text>
 
-  <text x="{sx(895):.2f}" y="{sy(3.64):.2f}" text-anchor="start" font-size="9.9" font-weight="700" fill="#000000">RDMA-50G (790 W)</text>
-  <text x="{sx(895):.2f}" y="{sy(3.38):.2f}" text-anchor="start" font-size="9.5" font-weight="400" fill="#000000">162 ms (3.25&#x00D7; slower)</text>
+  <text x="{sx(895):.2f}" y="{sy(3.60):.2f}" text-anchor="start" font-size="9.9" font-weight="700" fill="#000000">RDMA-50G (790 W)</text>
+  <text x="{sx(895):.2f}" y="{sy(3.30):.2f}" text-anchor="start" font-size="9.4" font-weight="400" fill="#000000">162 ms (3.25&#x00D7; slower)</text>
 
-  <text x="{c_rpf[0] + 13:.2f}" y="{c_rpf[1] + 3.5:.2f}" text-anchor="start" font-size="9.9" fill="#000000">RDMA-25G+Pf ({gp_rpf:.2f})</text>
+  <text x="{c_rpf[0] + 13:.2f}" y="{c_rpf[1] + 3.5:.2f}" text-anchor="start" font-size="9.8" fill="#000000">RDMA-25G+Pf ({gp_rpf:.2f})</text>
   <text x="{c_concur[0] + 12:.2f}" y="{c_rrt[1] + 3.5:.2f}" text-anchor="start" font-size="9.8" fill="#000000">RDMA-25G+Rt / CONCUR ({gp_rrt:.2f})</text>
 
-  <text x="{c_naive[0] - 13:.2f}" y="{c_naive[1] + 3.5:.2f}" text-anchor="end" font-size="9.9" fill="#000000">Opt-Naive (0.00)</text>
-  <text x="{c_hbm[0] + 12:.2f}" y="{c_hbm[1] + 3.5:.2f}" text-anchor="start" font-size="9.9" fill="#000000">HBM / NoCache (0.00)</text>
+  <text x="{c_naive[0] - 13:.2f}" y="{c_naive[1] + 3.5:.2f}" text-anchor="end" font-size="9.8" fill="#000000">Opt-Naive (0.00)</text>
+  <text x="{c_hbm[0] + 12:.2f}" y="{c_hbm[1] + 3.5:.2f}" text-anchor="start" font-size="9.8" fill="#000000">HBM / NoCache (0.00)</text>
 </svg>
 </body>
 </html>
@@ -677,7 +546,6 @@ def build_arch_overview_html() -> str:
 def main() -> int:
     browser = _find_browser()
     _render_html_to_pdf_png(browser, build_fig1_teaser_html(), "fig1_teaser")
-    _render_html_to_pdf_png(browser, build_arch_overview_html(), "fig_arch_overview")
     return 0
 
 

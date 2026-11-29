@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1624 786" width="1624" height="786">
+  <defs>
+    <linearGradient id="f1a_panelFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f3f5"/>
+    </linearGradient>
+    <linearGradient id="f1a_blueBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dceeff"/>
+      <stop offset="1" stop-color="#bcd9f5"/>
+    </linearGradient>
+    <linearGradient id="f1a_darkBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#286bc0"/>
+      <stop offset="1" stop-color="#124a99"/>
+    </linearGradient>
+    <pattern id="f1a_orangeHatch" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#fff0df"/>
+      <path d="M-4 16 16 -4M4 20 20 4" fill="none" stroke="#f6a05d" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="f1a_blueHatch" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#edf6ff"/>
+      <path d="M-4 16 16 -4M4 20 20 4" fill="none" stroke="#8eb9e5" stroke-width="1.5"/>
+    </pattern>
+    <marker id="f1a_orangeArrow" markerUnits="userSpaceOnUse" markerWidth="12.0" markerHeight="12.0" viewBox="0 0 20 20" refX="18" refY="10" orient="auto-start-reverse">
+      <path d="M0 0 20 10 0 20Z" fill="#c9550b"/>
+    </marker>
+    <marker id="f1a_blueArrow" markerUnits="userSpaceOnUse" markerWidth="12.0" markerHeight="12.0" viewBox="0 0 20 20" refX="18" refY="10" orient="auto-start-reverse">
+      <path d="M0 0 20 10 0 20Z" fill="#1456ad"/>
+    </marker>
+    <marker id="f1a_greenArrow" markerUnits="userSpaceOnUse" markerWidth="12.0" markerHeight="12.0" viewBox="0 0 20 20" refX="18" refY="10" orient="auto-start-reverse">
+      <path d="M0 0 20 10 0 20Z" fill="#3d8b1e"/>
+    </marker>
+    <marker id="f1a_navyArrow" markerUnits="userSpaceOnUse" markerWidth="12.0" markerHeight="12.0" viewBox="0 0 20 20" refX="18" refY="10" orient="auto">
+      <path d="M0 0 20 10 0 20Z" fill="#142a4b"/>
+    </marker>
+    <style>
+      .f1a_sans{font-family:Arial,Helvetica,sans-serif;fill:#111b2d}
+      .f1a_panel{fill:url(#f1a_panelFill);stroke:#142a4b;stroke-width:3.2}
+      .f1a_box{stroke:#142a4b;stroke-width:2.4}
+      .f1a_bold{font-weight:700}
+      .f1a_center{text-anchor:middle;dominant-baseline:middle}
+      .f1a_orangeText{fill:#c9550b}
+      .f1a_blueText{fill:#1456ad}
+      .f1a_greenText{fill:#2f6d1a}
+    </style>
+  </defs>
+
+  <rect width="1624" height="786" fill="#ffffff"/>
+
+  <rect x="16" y="15" width="1592" height="322" rx="34" class="f1a_panel"/>
+  <rect x="16" y="372" width="1592" height="319" rx="34" class="f1a_panel"/>
+
+  <path d="M847 18V326M847 389V688" fill="none" stroke="#142a4b" stroke-width="5.5" stroke-dasharray="14 8"/>
+
+  <!-- Top Track: Conventional Optical-Naive -->
+  <rect x="54" y="40" width="14" height="70" rx="7" fill="#ec6b08"/>
+  <text x="88" y="68" class="f1a_sans f1a_bold" font-size="36">Conventional: Optical-Naive</text>
+  <text x="88" y="103" class="f1a_sans" font-size="28">(Packet-Switched <tspan font-family="Georgia,serif" font-style="italic">τ</tspan> ≈ 0)</text>
+
+  <rect x="1140" y="40" width="436" height="68" rx="26" fill="#ffdbbd" stroke="#c9550b" stroke-width="2.2"/>
+  <text x="1358" y="75" class="f1a_sans f1a_bold f1a_center" font-size="30">Duty 3.8–13.1% · 13.9 s</text>
+
+  <rect x="46" y="135" width="204" height="118" rx="16" fill="#f5f6f7" class="f1a_box"/>
+  <text x="148" y="195" class="f1a_sans f1a_bold f1a_center" font-size="29">Turn <tspan font-family="Georgia,serif" font-style="italic">k</tspan>−1</text>
+
+  <rect x="262" y="133" width="572" height="120" rx="22" fill="#fafafa" stroke="#5b5d60" stroke-width="2.8" stroke-dasharray="10 8"/>
+  <rect x="336" y="165" width="12" height="56" rx="6" fill="#404144"/>
+  <rect x="357" y="165" width="12" height="56" rx="6" fill="#404144"/>
+  <text x="606" y="174" class="f1a_sans f1a_bold f1a_center" font-size="28">Agent Pause (0.71–2.22 s)</text>
+  <text x="606" y="212" class="f1a_sans f1a_center" font-size="27">OCS Mirror Idle &amp; Unused</text>
+  <text x="548" y="286" class="f1a_sans f1a_center" font-size="26" font-style="italic">No prefetch during pause</text>
+
+  <rect x="861" y="133" width="222" height="120" rx="16" fill="url(#f1a_orangeHatch)" stroke="#c9550b" stroke-width="2.4"/>
+  <text x="972" y="175" class="f1a_sans f1a_bold f1a_center" font-size="28">MEMS Stall</text>
+  <text x="972" y="211" class="f1a_sans f1a_bold f1a_center" font-size="28">25–50 ms</text>
+
+  <rect x="1089" y="133" width="201" height="120" rx="16" fill="#fff1bd" class="f1a_box"/>
+  <text x="1189.5" y="193" class="f1a_sans f1a_bold f1a_center" font-size="29">KV Xfer</text>
+
+  <rect x="1296" y="133" width="280" height="120" rx="16" fill="#f3f4f6" class="f1a_box"/>
+  <text x="1436" y="193" class="f1a_sans f1a_bold f1a_center" font-size="29">Turn <tspan font-family="Georgia,serif" font-style="italic">k</tspan> Prefill</text>
+
+  <path d="M867 273H1574" fill="none" stroke="#c9550b" stroke-width="3.5" marker-start="url(#f1a_orangeArrow)" marker-end="url(#f1a_orangeArrow)"/>
+  <text x="1220" y="302" class="f1a_sans f1a_bold f1a_center f1a_orangeText" font-size="25">Exposed Critical-Path Thrashing</text>
+
+  <!-- Bottom Track: OptiKV-Fabric (Ours) -->
+  <rect x="54" y="396" width="14" height="71" rx="7" fill="#287aca"/>
+  <text x="88" y="425" class="f1a_sans f1a_bold" font-size="36">OptiKV-Fabric (Ours)</text>
+  <text x="88" y="460" class="f1a_sans" font-size="28">OCS Port Calendar + GapFetch</text>
+
+  <rect x="1156" y="397" width="420" height="68" rx="26" fill="url(#f1a_blueBox)" stroke="#1456ad" stroke-width="2.2"/>
+  <text x="1366" y="432" class="f1a_sans f1a_bold f1a_center" font-size="30">Duty 76–96% · 36 ms</text>
+
+  <rect x="46" y="489" width="204" height="118" rx="16" fill="#f5f6f7" class="f1a_box"/>
+  <text x="148" y="549" class="f1a_sans f1a_bold f1a_center" font-size="29">Turn <tspan font-family="Georgia,serif" font-style="italic">k</tspan>−1</text>
+
+  <rect x="262" y="489" width="196" height="118" rx="16" fill="url(#f1a_blueHatch)" stroke="#1456ad" stroke-width="2.3"/>
+  <text x="360" y="530" class="f1a_sans f1a_bold f1a_center" font-size="27">Pre-Switch</text>
+  <text x="360" y="566" class="f1a_sans f1a_bold f1a_center" font-size="27">(Hidden)</text>
+
+  <rect x="464" y="489" width="184" height="118" rx="16" fill="#dceeff" stroke="#1456ad" stroke-width="2.3"/>
+  <text x="556" y="530" class="f1a_sans f1a_bold f1a_center" font-size="27">OCS Burst</text>
+  <text x="556" y="566" class="f1a_sans f1a_bold f1a_center" font-size="27">Prefetch</text>
+
+  <rect x="654" y="489" width="180" height="118" rx="16" fill="#dff0d0" stroke="#142a4b" stroke-width="2.3"/>
+  <text x="744" y="549" class="f1a_sans f1a_bold f1a_center" font-size="27">Warm HBM</text>
+
+  <rect x="861" y="489" width="235" height="118" rx="16" fill="url(#f1a_darkBlue)" stroke="#142a4b" stroke-width="2.4"/>
+  <text x="978.5" y="529" class="f1a_center f1a_bold" font-family="Arial,Helvetica,sans-serif" font-size="29" fill="#ffffff">Turn <tspan font-family="Georgia,serif" font-style="italic">k</tspan></text>
+  <text x="978.5" y="567" class="f1a_center f1a_bold" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#ffffff">Δ-Prefill</text>
+
+  <rect x="1104" y="489" width="472" height="118" rx="18" fill="#f5faef" stroke="#3d8b1e" stroke-width="2.6" stroke-dasharray="9 8"/>
+  <text x="1340" y="521" class="f1a_sans f1a_bold f1a_center f1a_greenText" font-size="27">Latency Saved</text>
+  <path d="M1125 548H1555" fill="none" stroke="#3d8b1e" stroke-width="3.5" marker-start="url(#f1a_greenArrow)" marker-end="url(#f1a_greenArrow)"/>
+  <text x="1340" y="579" class="f1a_sans f1a_bold f1a_center f1a_greenText" font-size="25">Matches Oracle (36 ms)</text>
+
+  <path d="M266 627H830" fill="none" stroke="#1456ad" stroke-width="3.5" marker-start="url(#f1a_blueArrow)" marker-end="url(#f1a_blueArrow)"/>
+  <text x="548" y="658" class="f1a_sans f1a_bold f1a_center f1a_blueText" font-size="26">Switch &amp; Prefetch Hidden in Pause</text>
+
+  <path d="M866 627H1091" fill="none" stroke="#1456ad" stroke-width="3.5" marker-start="url(#f1a_blueArrow)" marker-end="url(#f1a_blueArrow)"/>
+  <text x="978.5" y="658" class="f1a_sans f1a_bold f1a_center f1a_blueText" font-size="25">0 ms Switch</text>
+
+  <!-- Shared Center Arrival Milestone Pill -->
+  <rect x="695" y="324" width="304" height="63" rx="28" fill="#142e55" stroke="#ffffff" stroke-width="3"/>
+  <text x="847" y="356" class="f1a_center f1a_bold" font-family="Arial,Helvetica,sans-serif" font-size="31" fill="#ffffff">Turn <tspan font-family="Georgia,serif" font-style="italic">k</tspan> arrives</text>
+
+  <!-- Bottom Wall-Clock Axis -->
+  <path d="M26 724H1598" fill="none" stroke="#142a4b" stroke-width="4" marker-end="url(#f1a_navyArrow)"/>
+  <text x="812" y="758" class="f1a_sans f1a_bold f1a_center" font-size="28">Wall-clock timeline across multi-turn agent pause (<tspan font-family="Georgia,serif" font-style="italic">t</tspan>)</text>
+</svg>

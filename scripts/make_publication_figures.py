@@ -1112,11 +1112,11 @@ def make_fig7_ablation() -> None:
     cols = [C_NOCACHE, C_HBM, C_DRAM, C_RESV, C_OPTIKV]
     bars = ax.bar(x, hits, width=0.55, color=cols[: len(x)], edgecolor=C_BLACK, lw=0.55)
     ax.axhline(belady_val, color=C_BLACK, ls="--", lw=1.10, zorder=5)
-    ax.text(0.04, belady_val + 0.9, f"Belady Offline Optimal ({belady_val:.2f}%)",
+    ax.text(0.04, belady_val + 1.15, f"Belady Offline Optimal ({belady_val:.2f}%)",
             ha="left", va="bottom", fontsize=7.5, fontweight="bold", color=C_BLACK)
     ev_lbls = [lbl.replace("Prefix-GDSF (Ours)", "PrefixKeep\n(Ours)").replace(" (Local-HBM)", "") for lbl in df_ev_prac["eviction_label"]]
     ax.set_xticks(x, ev_lbls, rotation=22, ha="right", fontsize=8.0)
-    ax.set_ylim(0, belady_val * 1.30)
+    ax.set_ylim(0, belady_val * 1.42)
     ax.set_ylabel("Single-GPU HBM hit rate (%)")
     ax.set_title("(b) Eviction Under 2 GiB HBM (LMCache)", loc="center", fontsize=10.3)
     lru_h = round(float(hits[0]), 2) if len(hits) else 0.0
@@ -1125,8 +1125,8 @@ def make_fig7_ablation() -> None:
         sub_txt = "base" if idx_b == 0 else f"({delta:+.2f})"
         is_ours = (idx_b == len(hits) - 1)
         if is_ours:
-            ax.text(rect.get_x() + rect.get_width() / 2, belady_val + 0.85, f"{h:.2f}%\n{sub_txt}",
-                    ha="center", va="bottom", fontsize=7.1, linespacing=0.95, color=C_BLACK, fontweight="bold")
+            ax.text(rect.get_x() + rect.get_width() / 2, belady_val + 1.85, f"{h:.2f}%\n{sub_txt}",
+                    ha="center", va="bottom", fontsize=7.1, linespacing=1.02, color=C_BLACK, fontweight="bold")
         elif idx_b in (2, 3):
             ax.text(rect.get_x() + rect.get_width() / 2, h - 1.2, f"{h:.2f}%\n{sub_txt}",
                     ha="center", va="top", fontsize=6.9, linespacing=0.95, color=C_BLACK, fontweight="bold",
