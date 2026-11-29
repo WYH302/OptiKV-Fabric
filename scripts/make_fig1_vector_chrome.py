@@ -136,16 +136,16 @@ def build_fig1_teaser_html() -> str:
     # Load pure-vector Step-2 SVG for Panel (a) (strip outer <svg> tag so we nest cleanly)
     fig1a_svg_path = FIG_PAPER / "fig1a_timeline.svg"
     fig1a_raw = fig1a_svg_path.read_text(encoding="utf-8")
-    # Replace root <svg ...> with nested positioned <svg x="10" y="38" width="600" height="291" ...>
+    # Nest exact 1672x925 viewBox (aspect 1.808:1) -> 600 x 332 px aligned with Panel (b)
     fig1a_nested = fig1a_raw.replace(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1624 786" width="1624" height="786">',
-        '<svg x="10" y="42" width="604" height="293" viewBox="0 0 1624 786">',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 925" width="1672" height="925">',
+        '<svg x="10" y="42" width="600" height="332" viewBox="0 0 1672 925">',
         1,
     )
 
-    # Panel (b) Pareto plot frame: x=[676..1142], y=[44..304]
-    px0, px1 = 676.0, 1142.0
-    py0, py1 = 44.0, 304.0
+    # Panel (b) Pareto plot frame: x=[680..1156], y=[44..332]
+    px0, px1 = 680.0, 1156.0
+    py0, py1 = 44.0, 332.0
     xmin, xmax = 145.0, 5400.0
     ymin, ymax = -0.34, 4.92
 
@@ -197,18 +197,18 @@ def build_fig1_teaser_html() -> str:
 <head>
 <meta charset="utf-8"/>
 <style>
-  @page {{ size: 1160px 350px; margin: 0; }}
+  @page {{ size: 1172px 380px; margin: 0; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
-    width: 1160px; height: 350px; background: #FFFFFF; overflow: hidden;
+    width: 1172px; height: 380px; background: #FFFFFF; overflow: hidden;
     font-family: "Arial", "Helvetica Neue", "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
   }}
-  svg.root {{ display: block; width: 1160px; height: 350px; }}
+  svg.root {{ display: block; width: 1172px; height: 380px; }}
 </style>
 </head>
 <body>
-<svg class="root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 350" width="1160" height="350">
+<svg class="root" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1172 380" width="1172" height="380">
   <defs>
     <linearGradient id="gradPareto" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#E3EEF8" stop-opacity="0.72"/>
@@ -216,18 +216,18 @@ def build_fig1_teaser_html() -> str:
     </linearGradient>
   </defs>
 
-  <rect x="0" y="0" width="1160" height="350" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1172" height="380" fill="#FFFFFF"/>
 
   <!-- =================================================================== -->
-  <!-- PANEL (a): PURE-VECTOR STEP-2 TIMELINE CONTRAST (x: 10..614)        -->
+  <!-- PANEL (a): PURE-VECTOR STEP-2 TIMELINE CONTRAST (x: 8..614)         -->
   <!-- =================================================================== -->
-  <text x="312" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#000000">(a) Optical Thrashing vs. Pause Hiding</text>
+  <text x="311" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#000000">(a) Optical Thrashing vs. Pause Hiding</text>
   {fig1a_nested}
 
   <!-- =================================================================== -->
-  <!-- PANEL (b): SPACIOUS MINIMALIST PARETO FRONTIER (x: 636..1150)       -->
+  <!-- PANEL (b): SPACIOUS MINIMALIST PARETO FRONTIER (x: 640..1164)       -->
   <!-- =================================================================== -->
-  <text x="909" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#000000">(b) 128K Goodput vs. E2E Fabric Power</text>
+  <text x="918" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#000000">(b) 128K Goodput vs. E2E Fabric Power</text>
 
   <rect x="{px0:.2f}" y="{py0:.2f}" width="{pareto_x1 - px0:.2f}" height="{pareto_y1 - py0:.2f}" fill="url(#gradPareto)"/>
   <text x="{px0 + 9:.2f}" y="{py0 + 18:.2f}" font-size="10.8" font-weight="700" fill="#000000">Pareto-Optimal</text>
@@ -246,8 +246,8 @@ def build_fig1_teaser_html() -> str:
   <line x1="{px0:.2f}" y1="{py0:.2f}" x2="{px0:.2f}" y2="{py1:.2f}" stroke="#111111" stroke-width="0.75"/>
   <line x1="{px0:.2f}" y1="{py1:.2f}" x2="{px1:.2f}" y2="{py1:.2f}" stroke="#111111" stroke-width="0.75"/>
 
-  <text x="{(px0 + px1)/2:.2f}" y="342" text-anchor="middle" font-size="11.2" font-weight="600" fill="#000000">End-to-end fabric power: switch + NIC optics (W)</text>
-  <text x="640" y="{(py0 + py1)/2:.2f}" text-anchor="middle" font-size="11.2" font-weight="600" fill="#000000" transform="rotate(-90 640 {(py0 + py1)/2:.2f})">Peak 128K SLO goodput (req/s)</text>
+  <text x="{(px0 + px1)/2:.2f}" y="370" text-anchor="middle" font-size="11.2" font-weight="600" fill="#000000">End-to-end fabric power: switch + NIC optics (W)</text>
+  <text x="644" y="{(py0 + py1)/2:.2f}" text-anchor="middle" font-size="11.2" font-weight="600" fill="#000000" transform="rotate(-90 644 {(py0 + py1)/2:.2f})">Peak 128K SLO goodput (req/s)</text>
 
   <line x1="{c_opt11[0]:.2f}" y1="{c_opt11[1] + 8:.2f}" x2="{c_opt11[0]:.2f}" y2="{sy(2.88):.2f}" stroke="#2B5C8F" stroke-width="0.85"/>
 

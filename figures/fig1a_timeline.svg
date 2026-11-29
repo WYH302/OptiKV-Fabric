@@ -1,129 +1,272 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1624 786" width="1624" height="786">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 925" width="1672" height="925">
   <defs>
-    <linearGradient id="f1a_panelFill" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcf5f1"/>
+      <stop offset="1" stop-color="#f7eae3"/>
+    </linearGradient>
+    <linearGradient id="sage" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f8f5"/>
+      <stop offset="1" stop-color="#e3f0ea"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f1f3f5"/>
+      <stop offset="1" stop-color="#f7f9fb"/>
     </linearGradient>
-    <linearGradient id="f1a_blueBox" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#dceeff"/>
-      <stop offset="1" stop-color="#bcd9f5"/>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf9ec"/>
+      <stop offset="1" stop-color="#f8eed4"/>
     </linearGradient>
-    <linearGradient id="f1a_darkBlue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#286bc0"/>
-      <stop offset="1" stop-color="#124a99"/>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#dceee7" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#c3e1d6" stop-opacity="0.94"/>
     </linearGradient>
-    <pattern id="f1a_orangeHatch" width="16" height="16" patternUnits="userSpaceOnUse">
-      <rect width="16" height="16" fill="#fff0df"/>
-      <path d="M-4 16 16 -4M4 20 20 4" fill="none" stroke="#f6a05d" stroke-width="1.5"/>
-    </pattern>
-    <pattern id="f1a_blueHatch" width="16" height="16" patternUnits="userSpaceOnUse">
-      <rect width="16" height="16" fill="#edf6ff"/>
-      <path d="M-4 16 16 -4M4 20 20 4" fill="none" stroke="#8eb9e5" stroke-width="1.5"/>
-    </pattern>
-    <marker id="f1a_orangeArrow" markerUnits="userSpaceOnUse" markerWidth="12.0" markerHeight="12.0" viewBox="0 0 20 20" refX="18" refY="10" orient="auto-start-reverse">
-      <path d="M0 0 20 10 0 20Z" fill="#c9550b"/>
-    </marker>
-    <marker id="f1a_blueArrow" markerUnits="userSpaceOnUse" markerWidth="12.0" markerHeight="12.0" viewBox="0 0 20 20" refX="18" refY="10" orient="auto-start-reverse">
-      <path d="M0 0 20 10 0 20Z" fill="#1456ad"/>
-    </marker>
-    <marker id="f1a_greenArrow" markerUnits="userSpaceOnUse" markerWidth="12.0" markerHeight="12.0" viewBox="0 0 20 20" refX="18" refY="10" orient="auto-start-reverse">
-      <path d="M0 0 20 10 0 20Z" fill="#3d8b1e"/>
-    </marker>
-    <marker id="f1a_navyArrow" markerUnits="userSpaceOnUse" markerWidth="12.0" markerHeight="12.0" viewBox="0 0 20 20" refX="18" refY="10" orient="auto">
-      <path d="M0 0 20 10 0 20Z" fill="#142a4b"/>
-    </marker>
-    <style>
-      .f1a_sans{font-family:Arial,Helvetica,sans-serif;fill:#111b2d}
-      .f1a_panel{fill:url(#f1a_panelFill);stroke:#142a4b;stroke-width:1.8}
-      .f1a_box{stroke:#142a4b;stroke-width:1.6}
-      .f1a_bold{font-weight:700}
-      .f1a_center{text-anchor:middle;dominant-baseline:middle}
-      .f1a_orangeText{fill:#c9550b}
-      .f1a_blueText{fill:#1456ad}
-      .f1a_greenText{fill:#2f6d1a}
-    </style>
+    <linearGradient id="mirror" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e1edf7"/>
+      <stop offset="1" stop-color="#a8c6e0"/>
+    </linearGradient>
+    <linearGradient id="timelineBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#edf4fb"/>
+      <stop offset="1" stop-color="#ddeaf6"/>
+    </linearGradient>
   </defs>
 
-  <rect width="1624" height="786" fill="#ffffff"/>
+  <!-- Pure white background -->
+  <rect width="1672" height="925" fill="#ffffff"/>
 
-  <rect x="16" y="15" width="1592" height="322" rx="34" class="f1a_panel"/>
-  <rect x="16" y="372" width="1592" height="319" rx="34" class="f1a_panel"/>
+  <!-- =================================================================== -->
+  <!-- TOP ARRIVAL CALLOUT & VERTICAL TIMELINE DIVIDER                     -->
+  <!-- =================================================================== -->
+  <path d="M875 84V840" fill="none" stroke="#2B5C8F" stroke-width="3.0" stroke-dasharray="10 7"/>
+  <path d="M769 12 H981 Q993 12 993 24 V52 Q993 64 981 64 H888 L875 84 L862 64 H769 Q757 64 757 52 V24 Q757 12 769 12 Z"
+        fill="#f2f7fc" stroke="#1B3B5C" stroke-width="2.2" stroke-linejoin="round"/>
+  <text x="875" y="48" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#1B3B5C">Turn <tspan font-style="italic">k</tspan> arrives</text>
 
-  <path d="M847 18V326M847 389V688" fill="none" stroke="#142a4b" stroke-width="5.5" stroke-dasharray="14 8"/>
+  <!-- =================================================================== -->
+  <!-- LANE 1: CONVENTIONAL OPTICAL-NAIVE (Restrained Terracotta Family)   -->
+  <!-- =================================================================== -->
+  <rect x="10" y="98" width="1652" height="358" rx="26" fill="none" stroke="#D48872" stroke-width="2.2" stroke-dasharray="10 7"/>
+  <!-- Top-right Duty Pill straddling top dashed border -->
+  <rect x="1276" y="75" width="376" height="48" rx="20" fill="url(#warm)" stroke="#C05A3E" stroke-width="1.9"/>
+  <text x="1464" y="108" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#A64429">Duty 3.8–13.1% · 13.9 s</text>
 
-  <!-- Top Track: Conventional Optical-Naive -->
-  <rect x="54" y="40" width="14" height="70" rx="7" fill="#ec6b08"/>
-  <text x="88" y="68" class="f1a_sans f1a_bold" font-size="36">Conventional: Optical-Naive</text>
-  <text x="88" y="103" class="f1a_sans" font-size="28">(Packet-Switched <tspan font-family="Georgia,serif" font-style="italic">τ</tspan> ≈ 0)</text>
+  <!-- Left Title Card: Optical-Naive -->
+  <rect x="26" y="156" width="268" height="232" rx="20" fill="url(#warm)" stroke="#1E2D3D" stroke-width="2.0"/>
+  <text x="160" y="224" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="33" font-weight="700" fill="#A64429">Optical-Naive</text>
+  <line x1="48" y1="254" x2="272" y2="254" stroke="#4A5568" stroke-width="1.4"/>
+  <text x="160" y="296" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#1A202C">Packet-Switched</text>
+  <text x="160" y="336" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#1A202C"><tspan font-style="italic">&#x03C4;</tspan> &#x2248; 0</text>
 
-  <rect x="1140" y="40" width="436" height="68" rx="26" fill="#ffdbbd" stroke="#c9550b" stroke-width="2.2"/>
-  <text x="1358" y="75" class="f1a_sans f1a_bold f1a_center" font-size="30">Duty 3.8–13.1% · 13.9 s</text>
+  <!-- Turn k-1 & Agent Pause Card -->
+  <rect x="316" y="156" width="522" height="232" rx="20" fill="url(#card)" stroke="#1E2D3D" stroke-width="2.0"/>
+  <rect x="332" y="116" width="174" height="42" rx="11" fill="#f2f7fc" stroke="#1E2D3D" stroke-width="2.0"/>
+  <text x="419" y="146" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#1A202C">Turn <tspan font-style="italic">k</tspan>&#x2212;1</text>
+  <line x1="518" y1="182" x2="518" y2="366" stroke="#CBD5E1" stroke-width="1.8"/>
 
-  <rect x="46" y="135" width="204" height="118" rx="16" fill="#f5f6f7" class="f1a_box"/>
-  <text x="148" y="195" class="f1a_sans f1a_bold f1a_center" font-size="29">Turn <tspan font-family="Georgia,serif" font-style="italic">k</tspan>−1</text>
+  <!-- Clean Laptop + Crossed Tool + Pause Badge Icon -->
+  <g transform="translate(346, 208)">
+    <!-- Laptop body -->
+    <rect x="14" y="34" width="102" height="72" rx="7" fill="#f2f7fc" stroke="#1E2D3D" stroke-width="3.2"/>
+    <rect x="2" y="106" width="126" height="14" rx="7" fill="#a8c6e0" stroke="#1E2D3D" stroke-width="3.0"/>
+    <!-- Sleek crossed wrench & screwdriver -->
+    <line x1="46" y1="53" x2="84" y2="91" stroke="#C8923A" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="46" y1="53" x2="84" y2="91" stroke="#1E2D3D" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="84" y1="53" x2="46" y2="91" stroke="#2B5C8F" stroke-width="7.5" stroke-linecap="round"/>
+    <line x1="84" y1="53" x2="46" y2="91" stroke="#1E2D3D" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="46" cy="53" r="6" fill="#f8eed4" stroke="#1E2D3D" stroke-width="2.2"/>
+    <circle cx="84" cy="91" r="5" fill="#f8eed4" stroke="#1E2D3D" stroke-width="2.2"/>
+    <!-- Pause circle badge -->
+    <circle cx="120" cy="28" r="27" fill="#fdf9ec" stroke="#1E2D3D" stroke-width="3.0"/>
+    <rect x="110" y="15" width="6.5" height="26" rx="2.5" fill="#2B5C8F"/>
+    <rect x="124" y="15" width="6.5" height="26" rx="2.5" fill="#2B5C8F"/>
+  </g>
 
-  <rect x="262" y="133" width="572" height="120" rx="22" fill="#fafafa" stroke="#5b5d60" stroke-width="2.8" stroke-dasharray="10 8"/>
-  <rect x="336" y="165" width="12" height="56" rx="6" fill="#404144"/>
-  <rect x="357" y="165" width="12" height="56" rx="6" fill="#404144"/>
-  <text x="606" y="174" class="f1a_sans f1a_bold f1a_center" font-size="28">Agent Pause (0.71–2.22 s)</text>
-  <text x="606" y="212" class="f1a_sans f1a_center" font-size="27">OCS Mirror Idle &amp; Unused</text>
-  <text x="548" y="286" class="f1a_sans f1a_center" font-size="26" font-style="italic">No prefetch during pause</text>
+  <!-- Agent Pause text + Idle MEMS Mirror Icon -->
+  <text x="680" y="194" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#1A202C">Agent Pause</text>
+  <text x="680" y="226" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#1A202C">(0.71–2.22 s)</text>
+  <!-- Idle MEMS Mirror -->
+  <g transform="translate(636, 248)">
+    <path d="M5 54 L16 14 Q18 8 24 7 L84 1 Q93 0 95 7 L87 47 Q86 53 79 55 L14 62 Q4 63 5 54 Z"
+          fill="url(#mirror)" stroke="#1E2D3D" stroke-width="3.0"/>
+    <path d="M22 49 L35 16 M48 46 L61 13" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M50 56 V71 M35 71 H65 L78 78 V84 H18 V78 Z" fill="#a8c6e0" stroke="#1E2D3D" stroke-width="2.8" stroke-linejoin="round"/>
+  </g>
+  <text x="680" y="366" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" fill="#1A202C">OCS Idle · No Prefetch</text>
 
-  <rect x="861" y="133" width="222" height="120" rx="16" fill="url(#f1a_orangeHatch)" stroke="#c9550b" stroke-width="2.4"/>
-  <text x="972" y="175" class="f1a_sans f1a_bold f1a_center" font-size="28">MEMS Stall</text>
-  <text x="972" y="211" class="f1a_sans f1a_bold f1a_center" font-size="28">25–50 ms</text>
+  <!-- Crisp Arrow: Agent Pause -> MEMS Stall (crosses Turn k divider) -->
+  <path d="M846 262 H877 V250 L901 272 L877 294 V282 H846 Z" fill="#f2f7fc" stroke="#1E2D3D" stroke-width="2.4" stroke-linejoin="round"/>
 
-  <rect x="1089" y="133" width="201" height="120" rx="16" fill="#fff1bd" class="f1a_box"/>
-  <text x="1189.5" y="193" class="f1a_sans f1a_bold f1a_center" font-size="29">KV Xfer</text>
+  <!-- Card 1: MEMS Stall (x: 908..1122, w=214) -->
+  <rect x="908" y="156" width="214" height="218" rx="20" fill="url(#card)" stroke="#1E2D3D" stroke-width="2.0"/>
+  <!-- Oscillating beam + double-headed arc -->
+  <path d="M1044 205 L1120 194 V288 L1044 252 Z" fill="#f4d599" opacity="0.68"/>
+  <path d="M956 206 Q982 173 1024 180" fill="none" stroke="#C05A3E" stroke-width="4.0" stroke-linecap="round"/>
+  <polygon points="1032,182 1018,173 1020,188" fill="#C05A3E"/>
+  <polygon points="950,213 964,207 954,197" fill="#C05A3E"/>
+  <g transform="translate(958, 195)">
+    <path d="M3 58 L15 18 Q17 12 23 10 L82 0 Q90 -1 89 7 L78 49 Q77 55 71 57 L10 68 Q1 70 3 58 Z"
+          fill="url(#mirror)" stroke="#1E2D3D" stroke-width="3.0"/>
+    <path d="M18 54 L34 19 M44 48 L64 11" stroke="#ffffff" stroke-width="4.0" stroke-linecap="round" opacity="0.85"/>
+    <path d="M47 61 V76 M34 76 H61 L69 83 V89 H23 V83 Z" fill="#a8c6e0" stroke="#1E2D3D" stroke-width="2.8" stroke-linejoin="round"/>
+  </g>
+  <rect x="922" y="297" width="186" height="63" rx="12" fill="url(#cream)" stroke="#d2be8a" stroke-width="1.4"/>
+  <text x="1015" y="323" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#1A202C">MEMS Stall</text>
+  <text x="1015" y="350" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#1A202C">(25–50 ms)</text>
 
-  <rect x="1296" y="133" width="280" height="120" rx="16" fill="#f3f4f6" class="f1a_box"/>
-  <text x="1436" y="193" class="f1a_sans f1a_bold f1a_center" font-size="29">Turn <tspan font-family="Georgia,serif" font-style="italic">k</tspan> Prefill</text>
+  <!-- Card 2: KV Xfer (x: 1160..1374, w=214) -->
+  <rect x="1160" y="156" width="214" height="218" rx="20" fill="url(#card)" stroke="#1E2D3D" stroke-width="2.0"/>
+  <!-- Stacked KV Server Nodes -->
+  <g transform="translate(1184, 192)">
+    <rect x="0" y="0" width="96" height="34" rx="6" fill="#edf4fb" stroke="#1E2D3D" stroke-width="2.8"/>
+    <line x1="12" y1="17" x2="54" y2="17" stroke="#7FA6C9" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="78" cy="17" r="5.5" fill="#3E7B6B" stroke="#1E2D3D" stroke-width="2.0"/>
+    <rect x="0" y="42" width="96" height="34" rx="6" fill="#dceaf6" stroke="#1E2D3D" stroke-width="2.8"/>
+    <line x1="12" y1="59" x2="54" y2="59" stroke="#7FA6C9" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="78" cy="59" r="5.5" fill="#3E7B6B" stroke="#1E2D3D" stroke-width="2.0"/>
+    <!-- Clean proportional ochre transfer block arrow -->
+    <path d="M108 28 H144 V17 L172 38 L144 59 V48 H108 Z" fill="#DFA74B" stroke="#B67F26" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <rect x="1174" y="297" width="186" height="63" rx="12" fill="url(#cream)" stroke="#d2be8a" stroke-width="1.4"/>
+  <text x="1267" y="336" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#1A202C">KV Xfer</text>
 
-  <path d="M867 273H1574" fill="none" stroke="#c9550b" stroke-width="3.5" marker-start="url(#f1a_orangeArrow)" marker-end="url(#f1a_orangeArrow)"/>
-  <text x="1220" y="302" class="f1a_sans f1a_bold f1a_center f1a_orangeText" font-size="25">Exposed Critical-Path Thrashing</text>
+  <!-- Card 3: Turn k Prefill (x: 1412..1634, w=222) -->
+  <rect x="1412" y="156" width="222" height="218" rx="20" fill="url(#card)" stroke="#1E2D3D" stroke-width="2.0"/>
+  <!-- Symmetric GPU Chip Icon -->
+  <g transform="translate(1480, 192)">
+    <!-- 4 pins on each side -->
+    <path d="M18 0 V-11 M36 0 V-11 M54 0 V-11 M72 0 V-11
+             M18 82 V93 M36 82 V93 M54 82 V93 M72 82 V93
+             M0 17 H-11 M0 33 H-11 M0 49 H-11 M0 65 H-11
+             M90 17 H101 M90 33 H101 M90 49 H101 M90 65 H101"
+          fill="none" stroke="#1E2D3D" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="0" y="0" width="90" height="82" rx="11" fill="#F0C38E" stroke="#1E2D3D" stroke-width="3.0"/>
+    <text x="45" y="50" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#1A202C">GPU</text>
+  </g>
+  <rect x="1426" y="297" width="194" height="63" rx="12" fill="url(#cream)" stroke="#d2be8a" stroke-width="1.4"/>
+  <text x="1523" y="323" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#1A202C">Turn <tspan font-style="italic">k</tspan></text>
+  <text x="1523" y="350" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#1A202C">Prefill</text>
 
-  <!-- Bottom Track: OptiKV-Fabric (Ours) -->
-  <rect x="54" y="396" width="14" height="71" rx="7" fill="#287aca"/>
-  <text x="88" y="425" class="f1a_sans f1a_bold" font-size="36">OptiKV-Fabric (Ours)</text>
-  <text x="88" y="460" class="f1a_sans" font-size="28">OCS Port Calendar + GapFetch</text>
+  <!-- Crisp Unoccluded Arrows Between Top-Right Cards (drawn ON TOP in exact 38px gaps) -->
+  <path d="M1125 264 H1143 V254 L1158 272 L1143 290 V280 H1125 Z" fill="#f2f7fc" stroke="#1E2D3D" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M1377 264 H1395 V254 L1410 272 L1395 290 V280 H1377 Z" fill="#f2f7fc" stroke="#1E2D3D" stroke-width="2.2" stroke-linejoin="round"/>
 
-  <rect x="1156" y="397" width="420" height="68" rx="26" fill="url(#f1a_blueBox)" stroke="#1456ad" stroke-width="2.2"/>
-  <text x="1366" y="432" class="f1a_sans f1a_bold f1a_center" font-size="30">Duty 76–96% · 36 ms</text>
+  <!-- Curly Bracket: Exposed Critical-Path Thrashing -->
+  <path d="M922 382 V390 Q922 398 932 398 H1262 Q1271 398 1271 407 Q1271 398 1280 398 H1612 Q1622 398 1622 390 V382"
+        fill="none" stroke="#C05A3E" stroke-width="3.0" stroke-linecap="round"/>
+  <text x="1272" y="434" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700" fill="#A64429">Exposed Critical-Path Thrashing</text>
 
-  <rect x="46" y="489" width="204" height="118" rx="16" fill="#f5f6f7" class="f1a_box"/>
-  <text x="148" y="549" class="f1a_sans f1a_bold f1a_center" font-size="29">Turn <tspan font-family="Georgia,serif" font-style="italic">k</tspan>−1</text>
+  <!-- =================================================================== -->
+  <!-- LANE 2: OPTIKV-FABRIC (OURS) (Restrained Sage + Steel-Blue Family)  -->
+  <!-- =================================================================== -->
+  <rect x="10" y="488" width="1652" height="350" rx="26" fill="none" stroke="#3E7B6B" stroke-width="2.2" stroke-dasharray="10 7"/>
+  <!-- Top-right Duty Pill symmetrically straddling top dashed border -->
+  <rect x="1296" y="465" width="356" height="48" rx="20" fill="url(#sage)" stroke="#3E7B6B" stroke-width="1.9"/>
+  <text x="1474" y="498" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#235748">Duty 76–96% · 36 ms</text>
 
-  <rect x="262" y="489" width="196" height="118" rx="16" fill="url(#f1a_blueHatch)" stroke="#1456ad" stroke-width="2.3"/>
-  <text x="360" y="530" class="f1a_sans f1a_bold f1a_center" font-size="27">Pre-Switch</text>
-  <text x="360" y="566" class="f1a_sans f1a_bold f1a_center" font-size="27">(Hidden)</text>
+  <!-- Left Title Card: OptiKV-Fabric (Ours) -->
+  <rect x="26" y="538" width="268" height="274" rx="20" fill="url(#sage)" stroke="#1E2D3D" stroke-width="2.0"/>
+  <text x="160" y="592" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235748">OptiKV-Fabric</text>
+  <text x="160" y="628" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#235748">(Ours)</text>
+  <line x1="48" y1="656" x2="272" y2="656" stroke="#4A5568" stroke-width="1.4"/>
+  <text x="160" y="699" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#1A202C">OCS Port</text>
+  <text x="160" y="734" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#1A202C">Calendar +</text>
+  <text x="160" y="769" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" fill="#1A202C">GapFetch</text>
 
-  <rect x="464" y="489" width="184" height="118" rx="16" fill="#dceeff" stroke="#1456ad" stroke-width="2.3"/>
-  <text x="556" y="530" class="f1a_sans f1a_bold f1a_center" font-size="27">OCS Burst</text>
-  <text x="556" y="566" class="f1a_sans f1a_bold f1a_center" font-size="27">Prefetch</text>
+  <!-- Turn k-1 & Hidden Pause Prefetch Card -->
+  <rect x="316" y="538" width="528" height="274" rx="20" fill="url(#card)" stroke="#1E2D3D" stroke-width="2.0"/>
+  <rect x="332" y="498" width="174" height="42" rx="11" fill="#f2f7fc" stroke="#1E2D3D" stroke-width="2.0"/>
+  <text x="419" y="528" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#1A202C">Turn <tspan font-style="italic">k</tspan>&#x2212;1</text>
+  <text x="580" y="572" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#1A202C">Agent Pause (0.71–2.22 s)</text>
+  <!-- Inner dashed steel-blue box -->
+  <rect x="328" y="590" width="504" height="178" rx="18" fill="#fafcff" stroke="#2B5C8F" stroke-width="2.2" stroke-dasharray="8 6"/>
 
-  <rect x="654" y="489" width="180" height="118" rx="16" fill="#dff0d0" stroke="#142a4b" stroke-width="2.3"/>
-  <text x="744" y="549" class="f1a_sans f1a_bold f1a_center" font-size="27">Warm HBM</text>
+  <!-- Pre-Switch MEMS Mirror Icon -->
+  <g transform="translate(348, 610)">
+    <path d="M4 54 L14 19 Q16 13 22 12 L80 2 Q88 1 87 9 L77 46 Q76 52 70 54 L10 65 Q2 66 4 54 Z"
+          fill="url(#mirror)" stroke="#1E2D3D" stroke-width="2.8"/>
+    <path d="M16 54 L32 20 M42 49 L62 13" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" opacity="0.85"/>
+    <path d="M44 58 V74 M30 74 H58 L67 81 V87 H19 V81 Z" fill="#a8c6e0" stroke="#1E2D3D" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+  <!-- Crisp hollow arrow: Mirror -> Optical KV Pool -->
+  <path d="M444 652 H469 V644 L484 658 L469 672 V664 H444 Z" fill="#f2f7fc" stroke="#1E2D3D" stroke-width="2.0" stroke-linejoin="round"/>
 
-  <rect x="861" y="489" width="235" height="118" rx="16" fill="url(#f1a_darkBlue)" stroke="#142a4b" stroke-width="2.4"/>
-  <text x="978.5" y="529" class="f1a_center f1a_bold" font-family="Arial,Helvetica,sans-serif" font-size="29" fill="#ffffff">Turn <tspan font-family="Georgia,serif" font-style="italic">k</tspan></text>
-  <text x="978.5" y="567" class="f1a_center f1a_bold" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#ffffff">Δ-Prefill</text>
+  <!-- Optical KV Pool Cylinder -->
+  <g transform="translate(494, 610)">
+    <path d="M0 12 V78 Q0 89 37 92 Q74 89 74 78 V12" fill="#bdd6ea" stroke="#1E2D3D" stroke-width="2.6"/>
+    <ellipse cx="37" cy="12" rx="37" ry="11" fill="#e6f1fa" stroke="#1E2D3D" stroke-width="2.6"/>
+    <circle cx="37" cy="34" r="4.5" fill="#7FA6C9" stroke="#1E2D3D" stroke-width="1.8"/>
+    <circle cx="37" cy="57" r="4.5" fill="#7FA6C9" stroke="#1E2D3D" stroke-width="1.8"/>
+    <circle cx="37" cy="78" r="4.5" fill="#7FA6C9" stroke="#1E2D3D" stroke-width="1.8"/>
+  </g>
+  <text x="531" y="727" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#1A202C">Optical</text>
+  <text x="531" y="748" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#1A202C">KV Pool</text>
 
-  <rect x="1104" y="489" width="472" height="118" rx="18" fill="#f5faef" stroke="#3d8b1e" stroke-width="2.6" stroke-dasharray="9 8"/>
-  <text x="1340" y="521" class="f1a_sans f1a_bold f1a_center f1a_greenText" font-size="27">Latency Saved</text>
-  <path d="M1125 548H1555" fill="none" stroke="#3d8b1e" stroke-width="3.5" marker-start="url(#f1a_greenArrow)" marker-end="url(#f1a_greenArrow)"/>
-  <text x="1340" y="579" class="f1a_sans f1a_bold f1a_center f1a_greenText" font-size="25">Matches Oracle (36 ms)</text>
+  <!-- Crisp Proportional Parallel WDM Vector Arrows -->
+  <text x="641" y="630" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#1B3B5C">WDM</text>
+  <path d="M571 642 H692 V635 L712 648 L692 661 V654 H571 Z" fill="#467CAE" stroke="#1B3B5C" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M571 667 H692 V660 L712 673 L692 686 V679 H571 Z" fill="#7FA6C9" stroke="#2B5C8F" stroke-width="1.3" stroke-linejoin="round"/>
 
-  <path d="M266 627H830" fill="none" stroke="#1456ad" stroke-width="3.5" marker-start="url(#f1a_blueArrow)" marker-end="url(#f1a_blueArrow)"/>
-  <text x="548" y="658" class="f1a_sans f1a_bold f1a_center f1a_blueText" font-size="26">Switch &amp; Prefetch Hidden in Pause</text>
+  <!-- Sub-labels inside inner dashed box -->
+  <rect x="342" y="707" width="118" height="49" rx="9" fill="url(#cream)" stroke="#d2be8a" stroke-width="1.3"/>
+  <text x="401" y="728" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#1A202C">Pre-Switch</text>
+  <text x="401" y="748" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#1A202C">(Hidden)</text>
 
-  <path d="M866 627H1091" fill="none" stroke="#1456ad" stroke-width="3.5" marker-start="url(#f1a_blueArrow)" marker-end="url(#f1a_blueArrow)"/>
-  <text x="978.5" y="658" class="f1a_sans f1a_bold f1a_center f1a_blueText" font-size="25">0 ms Switch</text>
+  <rect x="578" y="707" width="132" height="49" rx="9" fill="url(#cream)" stroke="#d2be8a" stroke-width="1.3"/>
+  <text x="644" y="728" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#1A202C">OCS Burst</text>
+  <text x="644" y="748" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#1A202C">Prefetch</text>
 
-  <!-- Shared Center Arrival Milestone Pill -->
-  <rect x="695" y="324" width="304" height="63" rx="28" fill="#142e55" stroke="#ffffff" stroke-width="3"/>
-  <text x="847" y="356" class="f1a_center f1a_bold" font-family="Arial,Helvetica,sans-serif" font-size="31" fill="#ffffff">Turn <tspan font-family="Georgia,serif" font-style="italic">k</tspan> arrives</text>
+  <!-- Symmetric GPU HBM Chip -->
+  <g transform="translate(728, 622)">
+    <path d="M16 0 V-9 M33 0 V-9 M50 0 V-9 M67 0 V-9
+             M16 66 V75 M33 66 V75 M50 66 V75 M67 66 V75
+             M0 14 H-9 M0 27 H-9 M0 40 H-9 M0 53 H-9
+             M83 14 H92 M83 27 H92 M83 40 H92 M83 53 H92"
+          fill="none" stroke="#1E2D3D" stroke-width="2.8" stroke-linecap="round"/>
+    <rect x="0" y="0" width="83" height="66" rx="10" fill="#F0C38E" stroke="#1E2D3D" stroke-width="2.8"/>
+    <text x="41.5" y="29" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#1A202C">GPU</text>
+    <text x="41.5" y="53" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#1A202C">HBM</text>
+  </g>
+  <rect x="724" y="707" width="92" height="49" rx="9" fill="url(#cream)" stroke="#d2be8a" stroke-width="1.3"/>
+  <text x="770" y="728" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#1A202C">Warm</text>
+  <text x="770" y="748" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#1A202C">HBM</text>
 
-  <!-- Bottom Wall-Clock Axis -->
-  <path d="M26 724H1598" fill="none" stroke="#142a4b" stroke-width="4" marker-end="url(#f1a_navyArrow)"/>
-  <text x="812" y="758" class="f1a_sans f1a_bold f1a_center" font-size="28">Wall-clock timeline across multi-turn agent pause (<tspan font-family="Georgia,serif" font-style="italic">t</tspan>)</text>
+  <!-- Bottom Pill inside Pause Card -->
+  <rect x="374" y="766" width="412" height="36" rx="9" fill="#ebf2f8" stroke="#2B5C8F" stroke-width="1.8"/>
+  <text x="580" y="791" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#1B3B5C">Switch &amp; Prefetch Hidden in Pause</text>
+
+  <!-- Crisp Arrow: Agent Pause -> Turn k Delta-Prefill (crosses Turn k divider) -->
+  <path d="M849 662 H879 V650 L903 672 L879 694 V682 H849 Z" fill="#f2f7fc" stroke="#1E2D3D" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- Card: Turn k Delta-Prefill -->
+  <rect x="908" y="538" width="204" height="274" rx="20" fill="url(#card)" stroke="#1E2D3D" stroke-width="2.0"/>
+  <!-- Symmetric Locked Sage HBM Chip -->
+  <g transform="translate(965, 576)">
+    <path d="M18 0 V-11 M36 0 V-11 M54 0 V-11 M72 0 V-11
+             M18 82 V93 M36 82 V93 M54 82 V93 M72 82 V93
+             M0 17 H-11 M0 33 H-11 M0 49 H-11 M0 65 H-11
+             M90 17 H101 M90 33 H101 M90 49 H101 M90 65 H101"
+          fill="none" stroke="#1E2D3D" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="0" y="0" width="90" height="82" rx="11" fill="#A6D0C2" stroke="#1E2D3D" stroke-width="3.0"/>
+    <!-- Padlock icon -->
+    <path d="M30 40 V31 Q30 19 45 19 Q60 19 60 31 V40" fill="none" stroke="#1E2D3D" stroke-width="3.2"/>
+    <rect x="25" y="39" width="40" height="29" rx="4" fill="#E3F2EC" stroke="#1E2D3D" stroke-width="2.8"/>
+    <circle cx="45" cy="51" r="3.2" fill="#1E2D3D"/>
+    <path d="M45 54 V61" stroke="#1E2D3D" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <rect x="922" y="681" width="176" height="63" rx="12" fill="url(#cream)" stroke="#d2be8a" stroke-width="1.4"/>
+  <text x="1010" y="707" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#1A202C">Turn <tspan font-style="italic">k</tspan></text>
+  <text x="1010" y="734" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#1A202C">&#x0394;-Prefill</text>
+  <rect x="923" y="754" width="174" height="38" rx="9" fill="#ebf2f8" stroke="#7FA6C9" stroke-width="1.5"/>
+  <text x="1010" y="780" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#1B3B5C">0 ms Switch</text>
+
+  <!-- Latency Saved Wedge -->
+  <path d="M1114 624 L1640 554 V802 L1114 744 Z" fill="url(#ribbon)"/>
+  <line x1="1640" y1="554" x2="1640" y2="802" stroke="#3E7B6B" stroke-width="2.0"/>
+  <text x="1386" y="666" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="700" fill="#235748">Latency Saved &#x2014;</text>
+  <text x="1386" y="708" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="700" fill="#235748">Matches Oracle (36 ms)</text>
+
+  <!-- =================================================================== -->
+  <!-- BOTTOM WALL-CLOCK TIMELINE ARROW                                    -->
+  <!-- =================================================================== -->
+  <path d="M24 866 H1622 V852 L1656 886 L1622 920 V906 H24 Z" fill="url(#timelineBar)" stroke="#1E2D3D" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="838" y="896" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#1A202C">Wall-clock timeline across multi-turn agent pause (<tspan font-style="italic">t</tspan>)</text>
 </svg>
