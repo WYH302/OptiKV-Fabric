@@ -66,9 +66,12 @@ plt.rcParams.update(
         "xtick.major.width": 0.70,
         "ytick.major.width": 0.70,
         "legend.fontsize": 8.0,
-        "legend.edgecolor": "#000000",
-        "legend.framealpha": 0.95,
+        "legend.edgecolor": "#CCCCCC",
+        "legend.framealpha": 0.92,
         "legend.borderaxespad": 0.4,
+        "patch.linewidth": 0.35,
+        "hatch.linewidth": 0.45,
+        "lines.markeredgewidth": 0.35,
         "figure.titlesize": 11.6,
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -516,7 +519,7 @@ def make_fig2_workload_and_capacity() -> None:
     ax.legend(
         loc="lower center", bbox_to_anchor=(0.5, 1.03), ncol=2,
         fontsize=6.7, handlelength=1.6, columnspacing=0.85,
-        labelspacing=0.22, borderpad=0.35, frameon=True,
+        labelspacing=0.22, borderpad=0.20, frameon=False,
     )
 
     # --- Panel (b): Deduplicated Unique Trace Splits (No ToolAgent Duplicate!) ---
@@ -545,7 +548,7 @@ def make_fig2_workload_and_capacity() -> None:
     ax.legend(
         loc="center", bbox_to_anchor=(0.5, 1.18), ncol=2,
         fontsize=7.0, handlelength=1.6, columnspacing=1.0,
-        labelspacing=0.26, borderpad=0.38, frameon=True,
+        labelspacing=0.26, borderpad=0.20, frameon=False,
     )
 
     # --- Panel (c): Deduplicated Causal Prefix Block Reuse ---
@@ -571,7 +574,7 @@ def make_fig2_workload_and_capacity() -> None:
         ("FreeInference\n(16-tok)", float(ts_map.loc["freeinference", "prefix_reuse_fraction"]) * 100.0, C_CONCUR),
     ]
     y = np.arange(len(reuse_items))
-    bars = ax.barh(y, [v[1] for v in reuse_items], color=[v[2] for v in reuse_items], height=0.56, edgecolor=C_BLACK, lw=0.55)
+    bars = ax.barh(y, [v[1] for v in reuse_items], color=[v[2] for v in reuse_items], height=0.56, edgecolor="none", lw=0.0)
     ax.set_yticks(y, [v[0] for v in reuse_items])
     ax.set_xlim(0, 116)
     ax.set_xlabel("Causal block reuse fraction (%)")
@@ -646,8 +649,8 @@ def make_fig3_calibration() -> None:
     ax = axes[0, 1]
     x = np.arange(len(meas))
     w = 0.36
-    ax.bar(x - w / 2, meas["roofline_abs_err_pct"], width=w, color=C_OPTIKV, edgecolor=C_BLACK, lw=0.50, label="Roofline (3.08%)")
-    ax.bar(x + w / 2, meas["quad_train_abs_err_pct"], width=w, color=C_RDMA, edgecolor=C_BLACK, lw=0.50, label="Quad (6.25% HO)")
+    ax.bar(x - w / 2, meas["roofline_abs_err_pct"], width=w, color=C_OPTIKV, edgecolor="none", lw=0.0, label="Roofline (3.08%)")
+    ax.bar(x + w / 2, meas["quad_train_abs_err_pct"], width=w, color=C_RDMA, edgecolor="none", lw=0.0, label="Quad (6.25% HO)")
     ax.axhline(10.0, color=C_NAIVE, ls="--", lw=1.0, label="10% MAPE ref.")
     ax.axvspan(5.5, 7.6, color=P_VERM, alpha=0.55, zorder=0)
     ax.text(6.55, 9.3, "Held-out", ha="center", va="top", fontsize=7.7, color=C_BLACK, fontweight="bold")
@@ -726,9 +729,9 @@ def make_fig3_calibration() -> None:
     sub_ovl = df_ovl[df_ovl["delta_tokens"] == 128].sort_values("context_tokens")
     x_o = np.arange(len(sub_ovl))
     bw = 0.26
-    ax.bar(x_o - bw, sub_ovl["t_serial_ms"], width=bw, color=C_NOCACHE, edgecolor=C_BLACK, lw=0.50, label="Serial ($T_{\\mathrm{comp}}{+}T_{\\mathrm{H2D}}$)")
-    ax.bar(x_o, sub_ovl["t_overlapped_ms"], width=bw, color=C_OPTIKV, edgecolor=C_BLACK, lw=0.50, label="2-Stream ($T_{\\mathrm{ovl}}$)")
-    ax.bar(x_o + bw, sub_ovl["t_comp_ms"], width=bw, color=C_RESV, edgecolor=C_BLACK, lw=0.50, label="Compute ($T_{\\mathrm{comp}}$)")
+    ax.bar(x_o - bw, sub_ovl["t_serial_ms"], width=bw, color=C_NOCACHE, edgecolor="none", lw=0.0, label="Serial ($T_{\\mathrm{comp}}{+}T_{\\mathrm{H2D}}$)")
+    ax.bar(x_o, sub_ovl["t_overlapped_ms"], width=bw, color=C_OPTIKV, edgecolor="none", lw=0.0, label="2-Stream ($T_{\\mathrm{ovl}}$)")
+    ax.bar(x_o + bw, sub_ovl["t_comp_ms"], width=bw, color=C_RESV, edgecolor="none", lw=0.0, label="Compute ($T_{\\mathrm{comp}}$)")
     for xi, (_, r) in enumerate(sub_ovl.iterrows()):
         ax.text(xi, r["t_serial_ms"] + 3.5, f"$\\alpha$={r['alpha_ovl_measured']:.2f}", ha="center", va="bottom",
                 fontsize=7.7, fontweight="bold", color=C_BLACK)
@@ -813,8 +816,8 @@ def make_fig4_main_comparison() -> None:
         p99 = [float(df.loc[p, "p99_ttft_s"]) * 1e3 for p in pols]
         oracle_p50 = float(df.loc["oracle_infinite_hbm", "p50_ttft_s"]) * 1e3
         bcols = [POLICY_BAR_COLOR[p] for p in pols]
-        b1 = ax.bar(x - w / 2, p50, width=w, color=bcols, edgecolor=C_BLACK, lw=0.55)
-        ax.bar(x + w / 2, p99, width=w, color=bcols, alpha=0.40, edgecolor=C_BLACK, lw=0.55, hatch="//")
+        b1 = ax.bar(x - w / 2, p50, width=w, color=bcols, edgecolor="none", lw=0.0)
+        ax.bar(x + w / 2, p99, width=w, color=bcols, alpha=0.40, edgecolor="#4A5568", lw=0.22, hatch="//")
         ax.axhline(oracle_p50, color=C_BLACK, ls="--", lw=1.05, zorder=5)
         ax.set_yscale("log")
         lbls = [POLICY_LABEL[p] + ("\n(Ours)" if p == "optikv" else "") for p in pols]
@@ -844,12 +847,12 @@ def make_fig4_main_comparison() -> None:
                 fontsize=7.6, fontweight="bold", color=C_BLACK,
                 bbox=dict(boxstyle="round,pad=0.20", facecolor="white", edgecolor=C_BLACK, lw=0.65))
     shared_handles = [
-        mpatches.Patch(facecolor=C_NOCACHE, edgecolor=C_BLACK, lw=0.55, label="P50 TTFT (solid bar)"),
-        mpatches.Patch(facecolor=C_NOCACHE, alpha=0.40, edgecolor=C_BLACK, lw=0.55, hatch="//", label="P99 TTFT (hatched bar)"),
+        mpatches.Patch(facecolor=C_NOCACHE, edgecolor="none", lw=0.0, label="P50 TTFT (solid bar)"),
+        mpatches.Patch(facecolor=C_NOCACHE, alpha=0.40, edgecolor="#4A5568", lw=0.22, hatch="//", label="P99 TTFT (hatched bar)"),
         plt.Line2D([0], [0], color=C_BLACK, ls="--", lw=1.10, label="Oracle P50 Floor (dashed line)"),
     ]
     fig.legend(handles=shared_handles, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.996),
-               fontsize=8.4, frameon=True, edgecolor=C_BLACK, fancybox=False, handlelength=2.0, columnspacing=1.8)
+               fontsize=8.4, frameon=False, handlelength=2.0, columnspacing=1.8)
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.945])
     save_fig(fig, "fig4_main_comparison")
 
@@ -981,8 +984,8 @@ def make_fig6_sensitivity() -> None:
             out_list.append(float(s_m.loc["rdma_routing", "p50_ttft_s"]) / max(1e-9, float(s_m.loc["optikv", "p50_ttft_s"])))
     x = np.arange(len(m_order))
     w = 0.36
-    b1 = ax.bar(x - w / 2, bf16_sp, width=w, color=C_OPTIKV, edgecolor=C_BLACK, lw=0.55, label="BF16 KV (2 B/elem)")
-    b2 = ax.bar(x + w / 2, fp8_sp, width=w, color=C_RESV, edgecolor=C_BLACK, lw=0.55, label="FP8 KV (1 B/elem)")
+    b1 = ax.bar(x - w / 2, bf16_sp, width=w, color=C_OPTIKV, edgecolor="none", lw=0.0, label="BF16 KV (2 B/elem)")
+    b2 = ax.bar(x + w / 2, fp8_sp, width=w, color=C_RESV, edgecolor="none", lw=0.0, label="FP8 KV (1 B/elem)")
     ax.axhline(1.0, color=C_BLACK, ls="--", lw=0.90)
     for bars in (b1, b2):
         for rect in bars:
@@ -1027,8 +1030,8 @@ def make_fig6_sensitivity() -> None:
 
     xc = np.arange(len(cfg_lbls))
     bw = 0.44
-    ax.bar(xc, sw_w, width=bw, color=C_RDMA, edgecolor=C_BLACK, lw=0.55, label="Switch ports (W)")
-    ax.bar(xc, xcvr_w, width=bw, bottom=sw_w, color=C_RESV, edgecolor=C_BLACK, lw=0.55, hatch="///", label="NIC transceivers (W)")
+    ax.bar(xc, sw_w, width=bw, color=C_RDMA, edgecolor="none", lw=0.0, label="Switch ports (W)")
+    ax.bar(xc, xcvr_w, width=bw, bottom=sw_w, color=C_RESV, edgecolor="#4A5568", lw=0.22, hatch="///", label="NIC transceivers (W)")
     for xi, tw in zip(xc, tot_w):
         lbl_p = f"{tw/1e3:.2f} kW" if tw >= 1000 else f"{tw:.0f} W"
         ax.text(xi, tw + 95, lbl_p, ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=C_BLACK)
@@ -1084,8 +1087,8 @@ def make_fig7_ablation() -> None:
     w = 0.37
     p50 = df_abl["p50_ttft_s"].values * 1e3
     p99 = df_abl["p99_ttft_s"].values * 1e3
-    b1 = ax.bar(x - w / 2, p50, width=w, color=C_OPTIKV, edgecolor=C_BLACK, lw=0.55, label="P50 TTFT")
-    ax.bar(x + w / 2, p99, width=w, color=C_RESV, alpha=0.65, edgecolor=C_BLACK, lw=0.55, hatch="//", label="P99 TTFT")
+    b1 = ax.bar(x - w / 2, p50, width=w, color=C_OPTIKV, edgecolor="none", lw=0.0, label="P50 TTFT")
+    ax.bar(x + w / 2, p99, width=w, color=C_RESV, alpha=0.65, edgecolor="#4A5568", lw=0.22, hatch="//", label="P99 TTFT")
     ax.set_yscale("log")
     ax.set_ylim(max(1.0, min(p50) * 0.42), max(p99) * 4.2)
     for rect, v in zip(b1, p50):
@@ -1110,7 +1113,7 @@ def make_fig7_ablation() -> None:
     x = np.arange(len(df_ev_prac))
     hits = df_ev_prac["hit_rate"].values * 100.0
     cols = [C_NOCACHE, C_HBM, C_DRAM, C_RESV, C_OPTIKV]
-    bars = ax.bar(x, hits, width=0.55, color=cols[: len(x)], edgecolor=C_BLACK, lw=0.55)
+    bars = ax.bar(x, hits, width=0.55, color=cols[: len(x)], edgecolor="none", lw=0.0)
     ax.axhline(belady_val, color=C_BLACK, ls="--", lw=1.10, zorder=5)
     ax.text(0.04, belady_val + 1.15, f"Belady Offline Optimal ({belady_val:.2f}%)",
             ha="left", va="bottom", fontsize=7.5, fontweight="bold", color=C_BLACK)
@@ -1223,7 +1226,7 @@ def make_fig8_load() -> None:
 
     handles, labels = ax0.get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=7, bbox_to_anchor=(0.5, 0.996),
-               fontsize=7.0, frameon=True, edgecolor=C_BLACK, fancybox=False, handlelength=1.45, columnspacing=0.75)
+               fontsize=7.0, frameon=False, handlelength=1.45, columnspacing=0.75)
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.850])
     save_fig(fig, "fig8_p99_load")
 
@@ -1261,7 +1264,7 @@ def make_fig9_fidelity_and_scaling() -> None:
             float(sub_fi[(sub_fi["regime"] == rk) & (sub_fi["policy"] == pol)]["p50_ttft_s"].iloc[0]) * 1e3
             for rk in reg_order
         ]
-        bars = ax.bar(x + (pi - 1.5) * w, vals, width=w, color=col, edgecolor=C_BLACK, lw=0.50, label=lbl)
+        bars = ax.bar(x + (pi - 1.5) * w, vals, width=w, color=col, edgecolor="none", lw=0.0, label=lbl)
         if pol == "optikv":
             duties = [
                 float(sub_fi[(sub_fi["regime"] == rk) & (sub_fi["policy"] == pol)]["ocs_duty_cycle"].iloc[0]) * 100.0
@@ -1363,7 +1366,7 @@ def make_fig9_fidelity_and_scaling() -> None:
     rpf_gp = float(sub_pr[(sub_pr["ocs_ports"] == 4) & (sub_pr["policy"] == "rdma_prefetch")]["goodput_rps"].iloc[0])
 
     bar_cols = [C_NAIVE, C_RDMA, C_OPTIKV, C_OPTIKV, C_OPTIKV_41]
-    bars = ax.bar(xp - 0.18, opt_p50, width=0.34, color=bar_cols, edgecolor=C_BLACK, lw=0.55, label="OptiKV P50 (ms)")
+    bars = ax.bar(xp - 0.18, opt_p50, width=0.34, color=bar_cols, edgecolor="none", lw=0.0, label="OptiKV P50 (ms)")
     ax.axhline(250.0, color=C_NAIVE, ls=":", lw=1.05, label="250 ms SLO")
     ax.axhline(rpf_p50, color=C_BLACK, ls="--", lw=0.95, label=f"RDMA+Pf P50 ({rpf_p50:.0f} ms)")
     ax.set_yscale("log")
@@ -1495,8 +1498,8 @@ def make_fig10_live_3090_hil_replay() -> None:
     p50_e = df_e2e["reuse_p50_ms"].values
     p95_e = df_e2e["reuse_p95_ms"].values
     bw = 0.36
-    b1 = ax.bar(x_e - bw / 2, p50_e, width=bw, color=e_cols, edgecolor=C_BLACK, lw=0.55, label="Reuse P50 TTFT")
-    ax.bar(x_e + bw / 2, p95_e, width=bw, color=e_cols, alpha=0.40, edgecolor=C_BLACK, lw=0.55, hatch="//", label="Reuse P95 TTFT")
+    b1 = ax.bar(x_e - bw / 2, p50_e, width=bw, color=e_cols, edgecolor="none", lw=0.0, label="Reuse P50 TTFT")
+    ax.bar(x_e + bw / 2, p95_e, width=bw, color=e_cols, alpha=0.40, edgecolor="#4A5568", lw=0.22, hatch="//", label="Reuse P95 TTFT")
     ax.set_yscale("log")
     ax.set_ylim(20, 6800)
     for idx_e, (rect, v, sp) in enumerate(zip(b1, p50_e, df_e2e["speedup_vs_lru"].values)):
@@ -1519,7 +1522,7 @@ def make_fig10_live_3090_hil_replay() -> None:
     duty_vals = [0.0, duty_naive, duty_optikv]
     duty_ratio = duty_optikv / max(1e-6, duty_naive)
     xc = np.arange(len(cats))
-    b_x = ax.bar(xc - 0.18, xfer_exp, width=0.34, color=[C_RDMA, C_NAIVE, C_OPTIKV], edgecolor=C_BLACK, lw=0.55,
+    b_x = ax.bar(xc - 0.18, xfer_exp, width=0.34, color=[C_RDMA, C_NAIVE, C_OPTIKV], edgecolor="none", lw=0.0,
                  label="Critical-path xfer (ms)")
     # Exact Eq. (4) pure delta-prefill overlap shadow: 0.70 x 36.38 ms = 25.47 ms
     ovl_shadow = 0.70 * 36.38
@@ -1540,7 +1543,7 @@ def make_fig10_live_3090_hil_replay() -> None:
     ax_d.spines["right"].set_color(C_BLACK)
     ax_d.spines["right"].set_linewidth(0.75)
     ax_d.grid(False)
-    b_d = ax_d.bar(xc + 0.18, duty_vals, width=0.34, color=[C_NOCACHE, P_VERM, P_SKY], edgecolor=C_BLACK, lw=0.55,
+    b_d = ax_d.bar(xc + 0.18, duty_vals, width=0.34, color=[C_NOCACHE, P_VERM, P_SKY], edgecolor="#4A5568", lw=0.22,
                    hatch="..", label="Measured OCS duty (%)")
     ax_d.set_ylim(0, 114)
     ax_d.set_ylabel("Measured MEMS OCS duty (%)", color=C_BLACK)
