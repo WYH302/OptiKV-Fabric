@@ -86,35 +86,38 @@ plt.rcParams.update(
 )
 
 # ---------------------------------------------------------------------------
-# Unified Okabe-Ito Colorblind-Safe Palette (Global Across All 10 Figures)
+# Unified Restrained Academic Palette (Nature / IEEE TPDS Cohesive 3-Family)
+# Hero Steel-Blue (Ours) + Muted Sage (Strong Competitor) + Muted Terracotta /
+# Antique Ochre (Alert / Electrical) + Neutral Cool Slates (Secondary Baselines)
 # ---------------------------------------------------------------------------
-C_OPTIKV = "#0072B2"      # Okabe-Ito Deep Blue — Visual protagonist (Ours, 1:1)
-C_OPTIKV_41 = "#004C78"   # Deeper Navy Blue — Ours (4:1 oversubscribed)
-C_ORACLE = "#000000"      # Pure Black — Theoretical ground-truth bound
-C_ORACLE_BAR = "#4A4A4A"  # Charcoal — Secondary bound bar if needed
-C_RDMA_PF = "#009E73"     # Okabe-Ito Bluish Green — Causal RDMA+Prefetch
-C_RDMA = "#E69F00"        # Okabe-Ito Warm Amber — RDMA+Routing
-C_CONCUR = "#CC79A7"      # Okabe-Ito Muted Rose — CONCUR+RDMA
-C_NAIVE = "#D55E00"       # Okabe-Ito Vermilion — Optical-Naive / alert
-C_RESV = "#56B4E9"        # Okabe-Ito Sky Blue — Optical-Resv. / secondary accent
-C_DRAM = "#A69060"        # Muted Morandi Sand — Local-DRAM
-C_HBM = "#7F7F7F"         # Medium Neutral Gray — Local-HBM / LRU
-C_NOCACHE = "#BDBDBD"     # Light Neutral Gray — NoCache
-C_SSD = "#8F7C9E"         # Muted Morandi Lavender — Local-SSD
-C_BLACK = "#000000"
+C_OPTIKV = "#2B5C8F"      # Deep Academic Steel-Blue — Visual protagonist (Ours, 1:1)
+C_OPTIKV_41 = "#1B3B5C"   # Deep Oxford Navy — Ours (4:1 oversubscribed)
+C_ORACLE = "#222222"      # Deep Charcoal — Theoretical ground-truth bound
+C_ORACLE_BAR = "#55606E"  # Dark Cool Slate — Secondary bound bar
+C_RDMA_PF = "#3E7B6B"     # Muted Botanical Sage-Teal — Causal RDMA+Prefetch
+C_RDMA = "#C8923A"        # Muted Antique Ochre — RDMA+Routing / Switch power
+C_CONCUR = "#8A7B96"      # Muted Dusty Slate-Plum — CONCUR+RDMA
+C_NAIVE = "#C05A3E"       # Muted Academic Terracotta — Optical-Naive / alert
+C_OPT_RESV = "#D48872"    # Muted Soft Terracotta — Optical-Resv. (paired with Optical-Naive)
+C_RESV = "#7FA6C9"        # Soft Slate-Blue — secondary blue tier (FP8 / NIC / P99)
+C_DRAM = "#8E99A7"        # Medium-Dark Cool Slate — Local-DRAM
+C_HBM = "#AEB7C2"         # Medium Cool Slate — Local-HBM / LRU
+C_NOCACHE = "#CFD6DF"     # Light Cool Silver-Slate — NoCache
+C_SSD = "#6E7B8B"         # Charcoal Slate — Local-SSD
+C_BLACK = "#1A202C"       # Refined Ink Charcoal
 
-# Soft pastel fills derived from Okabe-Ito
-P_BLUE = "#DCEBF5"
-P_GREEN = "#D9F0E9"
-P_AMBER = "#FBF0D9"
-P_VERM = "#F9E2D2"
-P_SKY = "#E3F2FA"
-P_GRAY = "#EDEDED"
+# Soft pastel tints derived from the restrained palette
+P_BLUE = "#EBF2F8"
+P_GREEN = "#E5F1ED"
+P_AMBER = "#F8F0E0"
+P_VERM = "#F7EAE5"
+P_SKY = "#DCE9F5"
+P_GRAY = "#F1F3F6"
 
-# Truncated colorblind-safe sequential colormap (YlGnBu [0.04..0.72]) -> 100% pure-black cell text
-_base_ylgnbu = plt.get_cmap("YlGnBu")
+# Refined academic sequential slate-blue colormap (stops at medium steel-blue for crisp dark text)
 CMAP_LIGHT_CB = LinearSegmentedColormap.from_list(
-    "ylgnbu_light_cb", _base_ylgnbu(np.linspace(0.04, 0.72, 256))
+    "academic_slate_blue",
+    ["#F7F9FB", "#E5EEF7", "#C6DCEF", "#9CC0E0", "#73A1CC"],
 )
 
 POLICY_LABEL = {
@@ -146,15 +149,15 @@ POLICY_COLOR = {
     "rdma_routing": C_RDMA,
     "concur_rdma": C_CONCUR,
     "rdma_prefetch": C_RDMA_PF,
-    "rdma50_routing": "#B87300",
-    "rdma50_prefetch": "#2B6B56",
+    "rdma50_routing": "#A37429",
+    "rdma50_prefetch": "#2A5E51",
     "optical_naive": C_NAIVE,
-    "optical_reservation": C_RESV,
+    "optical_reservation": C_OPT_RESV,
     "optikv": C_OPTIKV,
     "optikv_4to1": C_OPTIKV_41,
-    "eviction_s3fifo": "#A69060",
-    "eviction_sieve": "#56B4E9",
-    "eviction_rrevict": "#E69F00",
+    "eviction_s3fifo": "#7B8DA1",
+    "eviction_sieve": "#98A7B8",
+    "eviction_rrevict": "#B8C3D0",
     "eviction_belady": C_ORACLE_BAR,
     "oracle_infinite_hbm": C_ORACLE,
 }
@@ -567,11 +570,11 @@ def make_fig2_workload_and_capacity() -> None:
 
     ts_map = df_ts.set_index("trace_id")
     reuse_items = [
-        ("Conversation\n(512-tok)", float(ts_map.loc["conversation", "prefix_reuse_fraction"]) * 100.0, C_RDMA),
-        ("Mooncake\n(512-tok)", float(ts_map.loc["mooncake", "prefix_reuse_fraction"]) * 100.0, C_OPTIKV),
-        ("Synthetic-MC\n(512-tok)", float(ts_map.loc["synthetic", "prefix_reuse_fraction"]) * 100.0, C_RESV),
-        ("LMCache\n(512-tok)", lm_reuse_pct, C_RDMA_PF),
-        ("FreeInference\n(16-tok)", float(ts_map.loc["freeinference", "prefix_reuse_fraction"]) * 100.0, C_CONCUR),
+        ("Conversation\n(512-tok)", float(ts_map.loc["conversation", "prefix_reuse_fraction"]) * 100.0, "#C5D0DD"),
+        ("Mooncake\n(512-tok)", float(ts_map.loc["mooncake", "prefix_reuse_fraction"]) * 100.0, "#9DB5CE"),
+        ("Synthetic-MC\n(512-tok)", float(ts_map.loc["synthetic", "prefix_reuse_fraction"]) * 100.0, "#7398BC"),
+        ("LMCache\n(512-tok)", lm_reuse_pct, "#4778A8"),
+        ("FreeInference\n(16-tok)", float(ts_map.loc["freeinference", "prefix_reuse_fraction"]) * 100.0, "#224E7A"),
     ]
     y = np.arange(len(reuse_items))
     bars = ax.barh(y, [v[1] for v in reuse_items], color=[v[2] for v in reuse_items], height=0.56, edgecolor="none", lw=0.0)
@@ -815,7 +818,19 @@ def make_fig4_main_comparison() -> None:
         p50 = [float(df.loc[p, "p50_ttft_s"]) * 1e3 for p in pols]
         p99 = [float(df.loc[p, "p99_ttft_s"]) * 1e3 for p in pols]
         oracle_p50 = float(df.loc["oracle_infinite_hbm", "p50_ttft_s"]) * 1e3
-        bcols = [POLICY_BAR_COLOR[p] for p in pols]
+        # Cohesive 3-family semantic bar coloring (Cool Slate Local | Sage Electrical | Terracotta Uncoord. Optical | Hero Steel-Blue Ours)
+        _bar_semantic = {
+            "no_cache": "#CFD6DF",
+            "local_hbm": "#BCC6D2",
+            "local_dram": "#A6B3C2",
+            "rdma_routing": "#9EBAB1",
+            "concur_rdma": "#729F91",
+            "rdma_prefetch": "#3E7B6B",
+            "optical_naive": "#C05A3E",
+            "optical_reservation": "#D99B84",
+            "optikv": C_OPTIKV,
+        }
+        bcols = [_bar_semantic.get(p, POLICY_BAR_COLOR[p]) for p in pols]
         b1 = ax.bar(x - w / 2, p50, width=w, color=bcols, edgecolor="none", lw=0.0)
         ax.bar(x + w / 2, p99, width=w, color=bcols, alpha=0.40, edgecolor="#4A5568", lw=0.22, hatch="//")
         ax.axhline(oracle_p50, color=C_BLACK, ls="--", lw=1.05, zorder=5)
@@ -1093,9 +1108,10 @@ def make_fig7_ablation() -> None:
     ax.set_ylim(max(1.0, min(p50) * 0.42), max(p99) * 4.2)
     for rect, v in zip(b1, p50):
         txt = f"{v/1000:.1f}s" if v >= 1000 else f"{v:.0f}"
-        ax.text(rect.get_x() + rect.get_width() / 2, v * 1.18, txt,
-                ha="center", va="bottom", fontsize=7.2, color=C_BLACK, fontweight="bold",
-                bbox=dict(boxstyle="round,pad=0.06", facecolor="#FFFFFF", edgecolor="none", alpha=0.88))
+        x_nudge = -0.04 if v >= 1000 else 0.0
+        ax.text(rect.get_x() + rect.get_width() / 2 + x_nudge, v * 1.18, txt,
+                ha="center", va="bottom", fontsize=6.7, color=C_BLACK, fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.05", facecolor="#FFFFFF", edgecolor="none", alpha=0.88))
     step_labels = [
         "Naive", "+Latch", "+Route", "+Abort", "+TierSpill", "+GapFetch", "+GDSF (Ours)"
     ]
@@ -1112,7 +1128,7 @@ def make_fig7_ablation() -> None:
     df_ev_prac = df_ev[~df_ev["eviction_label"].str.contains("Belady")].reset_index(drop=True)
     x = np.arange(len(df_ev_prac))
     hits = df_ev_prac["hit_rate"].values * 100.0
-    cols = [C_NOCACHE, C_HBM, C_DRAM, C_RESV, C_OPTIKV]
+    cols = ["#D4DBE3", "#B8C3D0", "#98A7B8", "#7B8DA1", C_OPTIKV]
     bars = ax.bar(x, hits, width=0.55, color=cols[: len(x)], edgecolor="none", lw=0.0)
     ax.axhline(belady_val, color=C_BLACK, ls="--", lw=1.10, zorder=5)
     ax.text(0.04, belady_val + 1.15, f"Belady Offline Optimal ({belady_val:.2f}%)",
@@ -1254,9 +1270,9 @@ def make_fig9_fidelity_and_scaling() -> None:
     x = np.arange(len(reg_order))
     w = 0.20
     show_p = [
-        ("rdma_routing", "RDMA+Routing", C_RDMA),
-        ("concur_rdma", "CONCUR+RDMA", C_CONCUR),
-        ("rdma_prefetch", "RDMA+Prefetch", C_RDMA_PF),
+        ("rdma_routing", "RDMA+Routing", "#B8CFC7"),
+        ("concur_rdma", "CONCUR+RDMA", "#80A99C"),
+        ("rdma_prefetch", "RDMA+Prefetch", "#3E7B6B"),
         ("optikv", "OptiKV-Fabric (Ours)", C_OPTIKV),
     ]
     for pi, (pol, lbl, col) in enumerate(show_p):
@@ -1385,7 +1401,7 @@ def make_fig9_fidelity_and_scaling() -> None:
     ax_gp.axhline(rpf_gp, color=C_RDMA_PF, ls="-.", lw=1.0, label=f"RDMA+Pf GP ({rpf_gp:.2f})")
     for idx_g, (xi, gv) in enumerate(zip(xp + 0.18, opt_gp)):
         if idx_g == 1:
-            ax_gp.text(xi + 0.08, gv + 0.30, f"{gv:.2f}", ha="left", va="bottom", fontsize=7.5, fontweight="bold", color=C_BLACK)
+            ax_gp.text(xi + 0.15, gv - 0.04, f"{gv:.2f}", ha="left", va="center", fontsize=7.5, fontweight="bold", color=C_BLACK)
         elif idx_g >= 2:
             ax_gp.text(xi, gv - 0.45, f"{gv:.2f}", ha="center", va="top", fontsize=7.5, fontweight="bold", color=C_BLACK)
         else:
@@ -1437,7 +1453,7 @@ def make_fig10_live_3090_hil_replay() -> None:
     mode_specs = [
         ("Live vLLM (LRU)", "Local-HBM (LRU)", C_HBM, "v", "-", 1.25, 3),
         (concur_mode_str, f"CONCUR (W={w_sz})", C_CONCUR, "h", "-.", 1.25, 4),
-        ("Live vLLM + RDMA (25 GB/s)", "RDMA (25 GB/s)", C_RDMA, "s", "-", 1.25, 4),
+        ("Live vLLM + RDMA (25 GB/s)", "RDMA (25 GB/s)", C_RDMA_PF, "s", "-", 1.25, 4),
         (naive_mode_str, "Optical-Naive (45 GB/s, 25 ms)", C_NAIVE, "D", "-", 1.35, 5),
         (optikv_mode_str, "OptiKV-Fabric (45 GB/s, Ours)", C_OPTIKV, "o", "-", 1.65, 6),
     ]
@@ -1494,7 +1510,7 @@ def make_fig10_live_3090_hil_replay() -> None:
         "Opt-Naive\n(45 GB/s)",
         "OptiKV\n(Ours)",
     ][: len(df_e2e)]
-    e_cols = [C_HBM, C_CONCUR, C_RDMA, C_NAIVE, C_OPTIKV][: len(df_e2e)]
+    e_cols = [C_HBM, C_CONCUR, C_RDMA_PF, C_NAIVE, C_OPTIKV][: len(df_e2e)]
     p50_e = df_e2e["reuse_p50_ms"].values
     p95_e = df_e2e["reuse_p95_ms"].values
     bw = 0.36
@@ -1522,7 +1538,7 @@ def make_fig10_live_3090_hil_replay() -> None:
     duty_vals = [0.0, duty_naive, duty_optikv]
     duty_ratio = duty_optikv / max(1e-6, duty_naive)
     xc = np.arange(len(cats))
-    b_x = ax.bar(xc - 0.18, xfer_exp, width=0.34, color=[C_RDMA, C_NAIVE, C_OPTIKV], edgecolor="none", lw=0.0,
+    b_x = ax.bar(xc - 0.18, xfer_exp, width=0.34, color=[C_RDMA_PF, C_NAIVE, C_OPTIKV], edgecolor="none", lw=0.0,
                  label="Critical-path xfer (ms)")
     # Exact Eq. (4) pure delta-prefill overlap shadow: 0.70 x 36.38 ms = 25.47 ms
     ovl_shadow = 0.70 * 36.38
@@ -1560,9 +1576,12 @@ def make_fig10_live_3090_hil_replay() -> None:
     ax.set_xticks(xc, cats, fontsize=8.2)
     ax.set_ylabel("Critical-path transfer exposure (ms)")
     ax.set_title("(c) Unified 45 GB/s Law 3 & MEMS Duty", loc="center", fontsize=10.3)
-    h1, l1 = ax.get_legend_handles_labels()
-    h2, l2 = ax_d.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=6.7)
+    leg_c_handles = [
+        plt.Line2D([0], [0], color=C_BLACK, ls="--", lw=1.15, label=f"Eq. (4) shadow ({_hu1(ovl_shadow)} ms)"),
+        mpatches.Patch(facecolor="#7B8DA1", edgecolor="none", lw=0.0, label="Critical-path xfer (ms)"),
+        mpatches.Patch(facecolor=P_SKY, edgecolor="#4A5568", lw=0.22, hatch="..", label="Measured OCS duty (%)"),
+    ]
+    ax.legend(handles=leg_c_handles, loc="upper left", fontsize=6.7)
 
     save_fig(fig, "fig10_live_3090_hil_replay")
 
