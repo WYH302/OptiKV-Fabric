@@ -235,31 +235,31 @@ def build_fig1_teaser_html() -> str:
   {"".join(xgrid_svg)}
   {"".join(ygrid_svg)}
 
-  <line x1="{sx(PWR_ELEC_1600G_E2E):.2f}" y1="{py0:.2f}" x2="{sx(PWR_ELEC_1600G_E2E):.2f}" y2="{py1:.2f}" stroke="#888888" stroke-width="1.2" stroke-dasharray="2.5,3.5"/>
+  <line x1="{sx(PWR_ELEC_1600G_E2E):.2f}" y1="{py0:.2f}" x2="{sx(PWR_ELEC_1600G_E2E):.2f}" y2="{py1:.2f}" stroke="#888888" stroke-width="0.8" stroke-dasharray="2.5,3.5"/>
   <text x="{sx(PWR_ELEC_1600G_E2E) - 8:.2f}" y="{sy(2.16):.2f}" text-anchor="end" font-size="10.0" font-weight="400" fill="#000000">Matched 200 GB/s</text>
   <text x="{sx(PWR_ELEC_1600G_E2E) - 8:.2f}" y="{sy(1.90):.2f}" text-anchor="end" font-size="10.0" font-weight="400" fill="#000000">Electrical (3.16 kW)</text>
   <text x="{sx(PWR_ELEC_1600G_E2E) - 8:.2f}" y="{sy(1.64):.2f}" text-anchor="end" font-size="9.8" font-weight="700" fill="#000000">4.9&#x00D7;&#x2013;7.8&#x00D7; power</text>
 
-  <line x1="{px0:.2f}" y1="{sy(gp_orc):.2f}" x2="{px1:.2f}" y2="{sy(gp_orc):.2f}" stroke="#000000" stroke-width="1.35" stroke-dasharray="6,4"/>
+  <line x1="{px0:.2f}" y1="{sy(gp_orc):.2f}" x2="{px1:.2f}" y2="{sy(gp_orc):.2f}" stroke="#222222" stroke-width="0.85" stroke-dasharray="5,3.5"/>
   <text x="{px1 - 4:.2f}" y="{sy(gp_orc) - 9:.2f}" text-anchor="end" font-size="10.6" font-weight="700" fill="#000000">Oracle ({gp_orc:.2f} req/s)</text>
 
-  <line x1="{px0:.2f}" y1="{py0:.2f}" x2="{px0:.2f}" y2="{py1:.2f}" stroke="#000000" stroke-width="1.2"/>
-  <line x1="{px0:.2f}" y1="{py1:.2f}" x2="{px1:.2f}" y2="{py1:.2f}" stroke="#000000" stroke-width="1.2"/>
+  <line x1="{px0:.2f}" y1="{py0:.2f}" x2="{px0:.2f}" y2="{py1:.2f}" stroke="#111111" stroke-width="0.75"/>
+  <line x1="{px0:.2f}" y1="{py1:.2f}" x2="{px1:.2f}" y2="{py1:.2f}" stroke="#111111" stroke-width="0.75"/>
 
   <text x="{(px0 + px1)/2:.2f}" y="342" text-anchor="middle" font-size="11.2" font-weight="600" fill="#000000">End-to-end fabric power: switch + NIC optics (W)</text>
   <text x="640" y="{(py0 + py1)/2:.2f}" text-anchor="middle" font-size="11.2" font-weight="600" fill="#000000" transform="rotate(-90 640 {(py0 + py1)/2:.2f})">Peak 128K SLO goodput (req/s)</text>
 
-  <line x1="{c_opt11[0]:.2f}" y1="{c_opt11[1] + 9:.2f}" x2="{c_opt11[0]:.2f}" y2="{sy(2.88):.2f}" stroke="#0072B2" stroke-width="1.15"/>
+  <line x1="{c_opt11[0]:.2f}" y1="{c_opt11[1] + 8:.2f}" x2="{c_opt11[0]:.2f}" y2="{sy(2.88):.2f}" stroke="#0072B2" stroke-width="0.85"/>
 
-  <rect x="{c_elec200[0]-5:.2f}" y="{c_elec200[1]-5:.2f}" width="10" height="10" fill="#A69060" stroke="#111111" stroke-width="0.38"/>
-  <polygon points="{_polygon_points(c_concur[0], c_concur[1], 5.6, 6, 0)}" fill="#CC79A7" stroke="#111111" stroke-width="0.38"/>
-  <rect x="{c_rrt[0]-5.4:.2f}" y="{c_rrt[1]-5.4:.2f}" width="10.8" height="10.8" fill="#E69F00" stroke="#111111" stroke-width="0.38"/>
-  <polygon points="{_polygon_points(c_rpf[0], c_rpf[1], 6.4, 5, -90)}" fill="#009E73" stroke="#111111" stroke-width="0.38"/>
-  <polygon points="{_polygon_points(c_naive[0], c_naive[1], 6.6, 4, 0)}" fill="#D55E00" stroke="#111111" stroke-width="0.38"/>
-  <polygon points="{_polygon_points(c_hbm[0], c_hbm[1], 6.2, 3, 90)}" fill="#7F7F7F" stroke="#111111" stroke-width="0.38"/>
-  <polygon points="{_polygon_points(c_r50[0], c_r50[1], 7.0, 3, -90)}" fill="#2B6B56" stroke="#111111" stroke-width="0.38"/>
-  <circle cx="{c_opt11[0]:.2f}" cy="{c_opt11[1]:.2f}" r="7.0" fill="#0072B2" stroke="#111111" stroke-width="0.38"/>
-  <polygon points="{_star_points(c_opt41[0], c_opt41[1], 11.0, 4.8, 5)}" fill="#004C78" stroke="#111111" stroke-width="0.38"/>
+  <rect x="{c_elec200[0]-5:.2f}" y="{c_elec200[1]-5:.2f}" width="10" height="10" fill="#A69060" stroke="#222222" stroke-width="0.12"/>
+  <polygon points="{_polygon_points(c_concur[0], c_concur[1], 5.6, 6, 0)}" fill="#CC79A7" stroke="#222222" stroke-width="0.12"/>
+  <rect x="{c_rrt[0]-5.4:.2f}" y="{c_rrt[1]-5.4:.2f}" width="10.8" height="10.8" fill="#E69F00" stroke="#222222" stroke-width="0.12"/>
+  <polygon points="{_polygon_points(c_rpf[0], c_rpf[1], 6.4, 5, -90)}" fill="#009E73" stroke="#222222" stroke-width="0.12"/>
+  <polygon points="{_polygon_points(c_naive[0], c_naive[1], 6.6, 4, 0)}" fill="#D55E00" stroke="#222222" stroke-width="0.12"/>
+  <polygon points="{_polygon_points(c_hbm[0], c_hbm[1], 6.2, 3, 90)}" fill="#7F7F7F" stroke="#222222" stroke-width="0.12"/>
+  <polygon points="{_polygon_points(c_r50[0], c_r50[1], 7.0, 3, -90)}" fill="#2B6B56" stroke="#222222" stroke-width="0.12"/>
+  <circle cx="{c_opt11[0]:.2f}" cy="{c_opt11[1]:.2f}" r="7.0" fill="#0072B2" stroke="#222222" stroke-width="0.12"/>
+  <polygon points="{_star_points(c_opt41[0], c_opt41[1], 11.0, 4.8, 5)}" fill="#004C78" stroke="#222222" stroke-width="0.12"/>
 
   <text x="{sx(340):.2f}" y="{sy(3.56):.2f}" text-anchor="middle" font-size="10.0" font-weight="700" fill="#000000">OptiKV 4:1 (404 W)</text>
   <text x="{sx(340):.2f}" y="{sy(3.26):.2f}" text-anchor="middle" font-size="9.4" font-weight="500" fill="#000000">{gp_opt41:.2f} ({gpw_41_r50:.2f}&#x00D7; 50G / {gpw_41:.1f}&#x00D7; 25G)</text>
