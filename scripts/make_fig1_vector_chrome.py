@@ -135,8 +135,6 @@ def build_fig1_teaser_html() -> str:
 
     # Load pure-vector Step-2 SVG for Panel (a) (strip outer <svg> tag so we nest cleanly)
     fig1a_svg_path = FIG_PAPER / "fig1a_timeline.svg"
-    if not fig1a_svg_path.is_file():
-        fig1a_svg_path = FIG_EXP / "fig1a_timeline.svg"
     fig1a_raw = fig1a_svg_path.read_text(encoding="utf-8")
     # Replace root <svg ...> with nested positioned <svg x="10" y="38" width="600" height="291" ...>
     fig1a_nested = fig1a_raw.replace(
